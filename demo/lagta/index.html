@@ -12,6 +12,14 @@ var early=[];
 window.liveSay=function(m){parent.postMessage({live:JSON.parse(m)},'*')};
 addEventListener('message',function(e){if((e.source!==parent&&e.source!==window)||!e.data||!e.data.liveDo)return;var m=JSON.stringify(e.data.liveDo);window.liveHear?window.liveHear(m):early.push(m)});
 Object.defineProperty(window,'liveHear',{configurable:true,get:function(){return this._h},set:function(f){this._h=f;early.splice(0).forEach(function(m){f(m)})}});
+// Inside another page: it takes the keyboard, the buzz and the screen only once somebody has touched it.
+(function(){
+  if(parent===window)return;
+  var focus=HTMLElement.prototype.focus,touched=function(){var a=navigator.userActivation;return !a||a.hasBeenActive};
+  HTMLElement.prototype.focus=function(o){if(touched())focus.call(this,o)};
+  var buzz=navigator.vibrate;if(buzz)navigator.vibrate=function(p){return touched()&&buzz.call(navigator,p)};
+  try{Object.defineProperty(navigator,'wakeLock',{configurable:true,get:function(){return undefined}})}catch(e){}
+})();
 // How finely it is painted. Two pixels to the point is as sharp as the eye asks for here, also on a phone with
 // three. Where the machine cannot keep up, it is painted a little coarser instead of a lot slower.
 (function(){
