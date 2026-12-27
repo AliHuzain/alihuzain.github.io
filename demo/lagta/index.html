@@ -12,7 +12,53 @@ var early=[];
 window.liveSay=function(m){parent.postMessage({live:JSON.parse(m)},'*')};
 addEventListener('message',function(e){if((e.source!==parent&&e.source!==window)||!e.data||!e.data.liveDo)return;var m=JSON.stringify(e.data.liveDo);window.liveHear?window.liveHear(m):early.push(m)});
 Object.defineProperty(window,'liveHear',{configurable:true,get:function(){return this._h},set:function(f){this._h=f;early.splice(0).forEach(function(m){f(m)})}});
+// How finely it is painted. Two pixels to the point is as sharp as the eye asks for here, also on a phone with
+// three. Where the machine cannot keep up, it is painted a little coarser instead of a lot slower.
+(function(){
+  var real=function(){return window.realRatio||1},most=2,last=0,done=0,slow=0,seen=0,ask=window.requestAnimationFrame.bind(window);
+  window.realRatio=window.devicePixelRatio;
+  try{Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(real(),most)}})}catch(e){return}
+  window.requestAnimationFrame=function(draw){
+    var asked=performance.now();
+    return ask(function(t){
+      var now=performance.now(),since=now-last;
+      // Only frames asked for one right after the other are counted: a still picture is not a slow one.
+      if(last&&asked<done+30&&since<1500){seen++;if(since>55)slow++}
+      last=now;draw(t);done=performance.now();
+      if(seen>=40){if(slow>24&&most>1&&real()>=1){most=Math.min(real(),most)>1.5?1.5:1;window.dispatchEvent(new Event('resize'))}seen=slow=0}
+    });
+  };
+})();
 </script>
 </head>
-<body><script src="roads.js"></script><script src="flutter_bootstrap.js" async></script></body>
+<body><script src="roads.js"></script><script>
+// The two heavy files are fetched once, here, and handed to the app as they are, so nothing depends on what the browser
+// keeps. The page around this one hears how far it is, and says when the app may start.
+(function(){
+  var chrome=!!(window.ImageDecoder&&Intl.v8BreakIterator),size={js:5710037,safari:7315452,chrome:5463539},got=0,go,may=new Promise(function(r){go=r});
+  var all=size.js+(chrome?size.chrome:size.safari);
+  if(parent===window)go();
+  addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.liveGo)go()});
+  function take(url,type){
+    return fetch(url,{priority:'low'}).then(function(r){
+      if(!r.ok||!r.body)throw new Error(url);
+      var from=r.body.getReader(),parts=[];
+      return (function next(){return from.read().then(function(x){
+        if(x.done)return new Blob(parts,{type:type});
+        parts.push(x.value);got+=x.value.length;parent.postMessage({live:{kind:'load',part:Math.min(1,got/all)}},'*');return next();
+      })})();
+    });
+  }
+  Promise.all([take('main.dart.js','text/javascript'),take('canvaskit/'+(chrome?'chromium/':'')+'canvaskit.wasm','application/wasm')]).then(function(f){
+    var real=window.fetch,wasm=f[1];
+    window.fetch=function(u){
+      if(wasm&&/canvaskit\.wasm$/.test(String(u&&u.url||u))){var w=wasm;wasm=null;return Promise.resolve(new Response(w,{headers:{'Content-Type':'application/wasm'}}))}
+      return real.apply(window,arguments);
+    };
+    if(!window.plain)window.mainJs=URL.createObjectURL(f[0]);
+  }).catch(function(){}).then(function(){return may}).then(function(){   // where that failed, the app fetches them itself
+    var s=document.createElement('script');s.src='flutter_bootstrap.js';document.body.append(s);
+  });
+})();
+</script></body>
 </html>

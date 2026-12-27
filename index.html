@@ -382,6 +382,19 @@ html[data-theme="night"] .win { background: #0e1613; }
 .win iframe { opacity: 0; transition: opacity .5s, transform .95s cubic-bezier(.3, 0, .1, 1); }
 .win.on iframe { opacity: 1; }
 .win.on .post { opacity: 0; }
+/* until the app is open the picture stands back, so that nobody takes it for the app and presses it in vain */
+.win.waits .post { opacity: .22; }
+.win .wait {
+  --p: 0; position: absolute; left: 50%; top: 50%; z-index: 3; width: min(300px, calc(100% - 40px)); padding: 17px 20px 25px; border: 0; border-radius: 16px; overflow: hidden;
+  display: flex; justify-content: space-between; gap: 14px; background: #000; color: #fff; font: 700 16px/1.2 var(--f); text-align: left; translate: -50% -50%; transition: opacity .3s;
+}
+.win .wait b { font-variant-numeric: tabular-nums; }
+.win .wait::before, .win .wait::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 13px; height: 4px; border-radius: 9px; background: rgb(255 255 255 / .24); }
+.win .wait::after { background: #fff; transform: scaleX(var(--p)); transform-origin: 0 50%; }
+.win .wait:enabled { cursor: pointer; }
+.win .wait:enabled::before, .win .wait:enabled::after, .win .wait:enabled b { display: none; }
+.win .wait:enabled { padding-bottom: 17px; justify-content: center; }
+.win.on .wait { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
 .win .cover { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .win .cover:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; border-radius: 12px; }
 .win.yours .cover { display: none; }
@@ -751,7 +764,7 @@ html.down .hud { transform: translate3d(0, 110%, 0); }
             <li>Flutter</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Live events</li><li>Claude Code</li>
           </ul>
         </div>
-        <figure class="viz" data-live="demo/lagta/" data-name="Lagta" data-wide="600,1600,1" data-yours="Both phones are yours. Ask on one, answer on the other.">
+        <figure class="viz" data-live="demo/lagta/" data-ahead data-name="Lagta" data-wide="600,1600,1" data-yours="Both phones are yours. Ask on one, answer on the other.">
           <div class="viz-top"><span>Live demo</span><span class="btns"><button class="mini line" type="button" data-pause hidden>Pause</button><button class="mini" type="button" data-take hidden>Take over</button></span></div>
           <div class="win"><picture class="pic"><source media="(max-width: 700px)" srcset="demo/lagta/poster-phone.webp"><img class="post" src="demo/lagta/poster.webp" alt="Lagta on two phones. The buyer watches the seller's car come through a 3D map of Amman, with the way, the traffic and the minutes left." loading="lazy" decoding="async"></picture></div>
           <div class="chaps" role="group" aria-label="Parts of the demo">
@@ -1981,16 +1994,38 @@ void main(){
     }
     function take(e) { held = false; bPause.textContent = 'Pause'; const r = fr.getBoundingClientRect(), k = V / r.width; send(e && e.detail ? { do: 'take', x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k } : { do: 'take' }); }
     const back = () => { set(false); held = false; bPause.textContent = 'Pause'; };
-    onView(win, () => {
+    // Opening it. The heavy files come first, counted as they come, and the bar tells how far it is.
+    const box = document.createElement('button'), pct = document.createElement('b'), what = document.createElement('span');
+    box.type = 'button'; box.className = 'wait'; box.disabled = true; what.textContent = 'Opening ' + name; pct.textContent = '0%'; box.append(what, pct); win.append(box); win.classList.add('waits');
+    // An app marked "ahead" fetches its heavy files on its own page, tells how far it is, and waits there for the word to start.
+    const ahead = 'ahead' in viz.dataset;
+    let part = 0, p = 0, moved = 0, timer = 0, told = false, wish = -1;
+    function bring() {
+      if (fr) return;
       fr = document.createElement('iframe'); fr.title = name + ', live demo'; fr.src = viz.dataset.live + '?theme=' + night();
       cover = document.createElement('button'); cover.type = 'button'; cover.className = 'cover'; cover.setAttribute('aria-label', 'Take over ' + name);
       cover.addEventListener('click', (e) => { if (ready) { take(e); buzz(14); } });
+      fr.addEventListener('load', () => { if (told && fr) fr.contentWindow.postMessage({ liveGo: 1 }, '*'); });
       win.append(fr, cover); size();
-    }, '90% 0px 90% 0px');
+    }
+    function show() {
+      if (ready) return clearInterval(timer);
+      const goal = ahead && part < 1 ? part * 0.86 : p + (0.98 - p) * 0.05;
+      p = Math.max(p, p + (goal - p) * 0.3); box.style.setProperty('--p', p.toFixed(3)); pct.textContent = Math.round(p * 100) + '%';
+      if (performance.now() - moved > 45000) { clearInterval(timer); what.textContent = 'It did not open. Try again'; box.disabled = false; }
+    }
+    function wake() {
+      told = true; moved = performance.now(); timer = setInterval(show, 100); bring();
+      fr.contentWindow.postMessage({ liveGo: 1 }, '*');
+    }
+    box.addEventListener('click', () => { fr.remove(); cover.remove(); fr = null; part = p = 0; what.textContent = 'Opening ' + name; box.disabled = true; wake(); });
+    // Starting an app takes a moment of the page's own time: it is done when the scroll rests, never in the middle of it.
+    onView(win, () => { let y = -1, n = 0; (function rest() { if (y === scrollY || ++n > 25) return wake(); y = scrollY; setTimeout(rest, 140); })(); }, '90% 0px 90% 0px');
     addEventListener('message', (e) => {
       if (!fr || e.source !== fr.contentWindow || !e.data || !e.data.live) return;
       const m = e.data.live;
-      if (m.kind === 'ready') { ready = true; win.classList.add('on'); bTake.hidden = bPause.hidden = false; if (held) bPause.textContent = 'Play'; run(); }
+      if (m.kind === 'load') { part = m.part; moved = performance.now(); if (!told) { p = part * 0.86; box.style.setProperty('--p', p.toFixed(3)); pct.textContent = Math.round(p * 100) + '%'; } }
+      if (m.kind === 'ready') { ready = true; win.classList.add('on'); win.classList.remove('waits'); bTake.hidden = bPause.hidden = false; if (held) bPause.textContent = 'Play'; run(); if (wish >= 0) { const n = wish; wish = -1; state = 'play'; held = false; bPause.textContent = 'Pause'; send({ do: 'play' }); send({ do: 'step', n }); } }
       if (m.kind === 'say') { tell(m.words); if (m.step >= 0) mark(m.step); }
       if (m.kind === 'look') { cam = m.at; aim(); hold(m.who); }
       if (m.kind === 'yours') { set(true); tell(viz.dataset.yours); }
@@ -2002,7 +2037,7 @@ void main(){
       const r = win.getBoundingClientRect(); if (L.vw > 1180 || (r.top > -4 && r.bottom < L.vh + 4)) return;
       scrollTo({ top: scrollY + viz.getBoundingClientRect().top - 6, behavior: reduce ? 'auto' : 'smooth' });
     };
-    chaps.forEach(b => b.addEventListener('click', () => { if (!ready) return; const n = +b.dataset.jump; back(); mark(n); state = 'play'; send({ do: 'play' }); send({ do: 'step', n }); buzz(10); face(); }));
+    chaps.forEach(b => b.addEventListener('click', () => { const n = +b.dataset.jump; if (!ready) { wish = n; mark(n); return; } back(); mark(n); state = 'play'; send({ do: 'play' }); send({ do: 'step', n }); buzz(10); face(); }));
     if (whose) whose.addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) { hold(b.dataset.who); send({ do: 'look', who: b.dataset.who }); buzz(8); face(); } });
     bPause.addEventListener('click', () => { held = !held; bPause.textContent = held ? 'Play' : 'Pause'; run(); });
     whileVisible(win, (v) => {
@@ -2012,6 +2047,9 @@ void main(){
     setInterval(() => { if (seen && !document.hidden) run(); }, 500);
     document.addEventListener('visibilitychange', run);
     layoutFns.push(size); addEventListener('resize', () => requestAnimationFrame(size));
+    // The heavy files are fetched quietly from the first scroll on, unless the visitor saves data.
+    const net = navigator.connection || {};
+    if (ahead && !net.saveData && !/2g/.test(net.effectiveType || '')) addEventListener('scroll', bring, { once: true, passive: true });
     new MutationObserver(() => send({ do: 'theme', name: night() })).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   });
 
