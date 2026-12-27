@@ -381,13 +381,20 @@ html[data-theme="night"] .win { background: #0e1613; }
 .win .post { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: opacity .5s; }
 .win iframe { opacity: 0; transition: opacity .5s, transform .95s cubic-bezier(.3, 0, .1, 1); }
 .win.on iframe { opacity: 1; }
-.win.on .post { opacity: 0; }
+.win.on .post, .win.rolls .post { opacity: 0; }
+/* on a phone: a film of the same app, exactly where the app will stand, until it is asked for */
+.win .film { position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%; aspect-ratio: 744 / 1240; object-fit: contain; opacity: 0; transition: opacity .35s; }
+.win.rolls .film { opacity: 1; }
+.win.rolls.waits .film { opacity: .3; }
+.win.rolls.waits .post { opacity: 0; }
+.win.on .film { opacity: 0; }
 /* until the app is open the picture stands back, so that nobody takes it for the app and presses it in vain */
 .win.waits .post { opacity: .22; }
 .win .wait {
   --p: 0; position: absolute; left: 50%; top: 50%; z-index: 3; width: min(300px, calc(100% - 40px)); padding: 17px 20px 25px; border: 0; border-radius: 16px; overflow: hidden;
   display: flex; justify-content: space-between; gap: 14px; background: #000; color: #fff; font: 700 16px/1.2 var(--f); text-align: left; translate: -50% -50%; transition: opacity .3s;
 }
+.win .wait[hidden] { display: none; }
 .win .wait b { font-variant-numeric: tabular-nums; }
 .win .wait::before, .win .wait::after { content: ""; position: absolute; left: 20px; right: 20px; bottom: 13px; height: 4px; border-radius: 9px; background: rgb(255 255 255 / .24); }
 .win .wait::after { background: #fff; transform: scaleX(var(--p)); transform-origin: 0 50%; }
@@ -786,7 +793,7 @@ html.down .hud { transform: translate3d(0, 110%, 0); }
             <li>Flutter</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Live events</li><li>Claude Code</li>
           </ul>
         </div>
-        <figure class="viz" data-live="demo/lagta/" data-ahead data-name="Lagta" data-wide="600,1600,1" data-yours="Both phones are yours. Ask on one, answer on the other.">
+        <figure class="viz" data-live="demo/lagta/" data-ahead data-film="demo/lagta/film" data-film-note="Filmed in the real app. Tap it and the app itself opens here. People, prices and traffic are invented, and the drive is sped up. Not launched yet." data-name="Lagta" data-wide="600,1600,1" data-yours="Both phones are yours. Ask on one, answer on the other.">
           <div class="viz-top"><span>Live demo</span><span class="btns"><button class="mini line" type="button" data-pause hidden>Pause</button><button class="mini" type="button" data-take hidden>Take over</button></span></div>
           <div class="win"><picture class="pic"><source media="(max-width: 700px)" srcset="demo/lagta/poster-phone.webp"><img class="post" src="demo/lagta/poster.webp" alt="Lagta on two phones. The seller watches the buyer's car come through a 3D map of Amman, with the way, the traffic and the minutes left." loading="lazy" decoding="async"></picture></div>
           <div class="chaps" role="group" aria-label="Stages of the demo" data-parts="The chat: Start, Find a bike, Ask, Send a price | The 3D way: Where to meet, The drive, They meet | The payment: Pay, His wallet, Her cloth, The end"></div>
@@ -1995,13 +2002,29 @@ void main(){
       bars.forEach((b, i) => { b.classList.toggle('on', i <= n); b.classList.toggle('now', i === n); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
       chaps.forEach((b, i) => b.classList.toggle('now', n >= +b.dataset.jump && !(chaps[i + 1] && n >= +chaps[i + 1].dataset.jump)));
     };
-    function jump(n) {   // whoever has it, the demo or the visitor: it goes back to that stage and plays on from there
+    function jump(n) {
+      if (film) { buzz(10); if (told) shut(); held = false; stage(); mark(n); const c = cues && cues.find((x) => x[1] === n); if (c) { to(c[0] + 0.02); cue = -1; caption(); } run(); face(); return; }
+      // whoever has it, the demo or the visitor: it goes back to that stage and plays on from there
       buzz(10); mark(n); if (!ready) { wish = n; if (!told) wake(); return; }
       back(); mark(n); state = 'play'; send({ do: 'play' }); send({ do: 'step', n }); face();
     }
     const hold = (who) => $$('[data-who]', viz).forEach(b => { const on = b.dataset.who === who; b.setAttribute('aria-pressed', on); if (on) b.classList.remove('news'); });
     const send = (m) => { if (fr && ready) fr.contentWindow.postMessage({ liveDo: m }, '*'); };
     const night = () => (root.dataset.theme === 'night' ? 'night' : 'day');
+    // On a phone the app shares one thread with the page, and starting it would stop the scroll for a moment. So a film of it
+    // plays there, with the same stages, and the app itself starts when somebody touches it.
+    const film = viz.dataset.film && coarse && innerWidth < 600 ? document.createElement('video') : null, tag = $('.viz-top > span', viz); let cues = null, cue = -1;
+    const to = (s) => { if (film.readyState) film.currentTime = s; else film.addEventListener('loadedmetadata', () => { film.currentTime = s; }, { once: true }); };   // an iPhone forgets a second asked for before it knows the film
+    function reel() {   // the film for this theme, at the same second
+      const v = film, at = v.currentTime, src = viz.dataset.film + '-' + (root.dataset.theme || 'paper'); if (v.dataset.src === src) return; v.dataset.src = src;
+      fetch(src + '.json').then((r) => r.json()).then((c) => { cues = c.says; caption(); }).catch(() => {});
+      v.src = src + '.mp4'; if (at) to(at); run();
+    }
+    function caption() { if (!cues || !film || yours || told) return; let i = cues.length - 1; while (i > 0 && cues[i][0] > film.currentTime + 0.08) i--; if (i !== cue) { cue = i; tell(cues[i][2]); mark(cues[i][1]); } }
+    function shut() {   // the app is put away again, and the film goes on
+      clearInterval(timer); if (fr) { fr.remove(); cover.remove(); } fr = null; ready = told = false; part = p = 0; cam = null; state = ''; cue = -1; win.classList.remove('on', 'waits'); box.hidden = box.disabled = true; what.textContent = 'Opening ' + name; set(false); held = false; stage(); caption(); run();
+    }
+    const stage = () => { tag.textContent = yours ? 'The app itself' : 'Film'; bTake.textContent = yours ? 'Play the film' : 'Open the app'; bPause.textContent = held ? 'Play' : 'Pause'; };
     function tell(words) { const s = document.createElement('span'); s.textContent = words; if (!reduce) s.className = 'in'; line.replaceChildren(s); }
     function aim() {   // the camera: the whole window, or closer on what matters
       if (!fr) return;
@@ -2019,6 +2042,7 @@ void main(){
       fr.style.width = V + 'px'; fr.style.height = Math.ceil(H / base) + 'px'; aim();
     }
     function run() {
+      if (film && !told) { if (seen && !held && !document.hidden) { if (film.dataset.src && film.paused) { const go = film.play(); if (go) go.catch((e) => { if (e.name === 'NotAllowedError') { held = true; stage(); } }); } } else if (!film.paused) film.pause(); return; }
       const covered = next && L.vw > 900 && next.getBoundingClientRect().top < win.getBoundingClientRect().top + 80;
       const want = ready && seen && !covered && !document.hidden && Still.for(200) && (!held || yours) ? 'play' : 'pause';
       if (want !== state && ready) { state = want; send({ do: want }); }
@@ -2026,13 +2050,13 @@ void main(){
     function set(mine) {   // whose turn it is
       yours = mine; win.classList.toggle('yours', yours); clearTimeout(calm);
       if (whose) { const one = yours && W < 600; whose.hidden = !one; parts.classList.toggle('thin', one); $$('.news', whose).forEach(b => b.classList.remove('news')); }   // a narrow window holds one phone at a time
-      bTake.textContent = yours ? 'Play it for me' : 'Take over'; bPause.hidden = yours; aim();
+      bTake.textContent = yours ? 'Play it for me' : 'Take over'; bPause.hidden = yours; aim(); if (film) stage();
     }
     function take(e) { held = false; bPause.textContent = 'Pause'; const r = fr.getBoundingClientRect(), k = V / r.width; send(e && e.detail ? { do: 'take', x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k } : { do: 'take' }); }
     const back = () => { set(false); held = false; bPause.textContent = 'Pause'; };
     // Opening it. The heavy files come first, counted as they come, and the bar tells how far it is.
     const box = document.createElement('button'), pct = document.createElement('b'), what = document.createElement('span');
-    box.type = 'button'; box.className = 'wait'; box.disabled = true; what.textContent = 'Opening ' + name; pct.textContent = '0%'; box.append(what, pct); win.append(box); win.classList.add('waits');
+    box.type = 'button'; box.className = 'wait'; box.disabled = true; what.textContent = 'Opening ' + name; pct.textContent = '0%'; box.append(what, pct); if (film) box.hidden = true; win.append(box); if (!film) win.classList.add('waits');
     // An app marked "ahead" fetches its heavy files on its own page, tells how far it is, and waits there for the word to start.
     const ahead = 'ahead' in viz.dataset;
     let part = 0, p = 0, moved = 0, timer = 0, told = false, wish = -1;
@@ -2051,12 +2075,12 @@ void main(){
       if (performance.now() - moved > 45000) { clearInterval(timer); what.textContent = 'It did not open. Try again'; box.disabled = false; }
     }
     function wake() {
-      told = true; moved = performance.now(); timer = setInterval(show, 100); bring();
+      box.hidden = false; win.classList.add('waits'); told = true; moved = performance.now(); timer = setInterval(show, 100); bring();
       fr.contentWindow.postMessage({ liveGo: 1 }, '*');
     }
     box.addEventListener('click', () => { fr.remove(); cover.remove(); fr = null; part = p = 0; what.textContent = 'Opening ' + name; box.disabled = true; wake(); });
     // Starting an app takes a moment of the page's own time: only once the visitor has stopped in front of it, never in the middle of a scroll.
-    const come = setInterval(() => {
+    const come = film ? 0 : setInterval(() => {
       if (told) return clearInterval(come);
       if (document.hidden || !Still.for(fine ? 260 : 380)) return;
       const r = win.getBoundingClientRect(), edge = fine ? L.vh * 0.5 : 0, on = Math.min(r.bottom, L.vh + edge) - Math.max(r.top, -edge);
@@ -2066,31 +2090,40 @@ void main(){
       if (!fr || e.source !== fr.contentWindow || !e.data || !e.data.live) return;
       const m = e.data.live;
       if (m.kind === 'load') { part = m.part; moved = performance.now(); if (!told) { p = part * 0.86; box.style.setProperty('--p', p.toFixed(3)); pct.textContent = Math.round(p * 100) + '%'; } }
-      if (m.kind === 'ready') { ready = true; win.classList.add('on'); win.classList.remove('waits'); bTake.hidden = bPause.hidden = false; if (held) bPause.textContent = 'Play'; run(); if (wish >= 0) { const n = wish; wish = -1; state = 'play'; held = false; bPause.textContent = 'Pause'; send({ do: 'play' }); send({ do: 'step', n }); } }
+      if (m.kind === 'ready') { ready = true; win.classList.add('on'); win.classList.remove('waits'); bTake.hidden = bPause.hidden = false; if (film) { state = 'play'; send({ do: 'play' }); send({ do: 'take' }); return; } if (held) bPause.textContent = 'Play'; run(); if (wish >= 0) { const n = wish; wish = -1; state = 'play'; held = false; bPause.textContent = 'Pause'; send({ do: 'play' }); send({ do: 'step', n }); } }
       if (m.kind === 'say') { tell(m.words); if (m.step >= 0) mark(m.step); }
       if (m.kind === 'look') { cam = m.at; aim(); hold(m.who); }
       if (m.kind === 'yours') { set(true); tell(viz.dataset.yours); }
       if (m.kind === 'news' && whose && yours) { const b = $('[data-who="' + (m.who === 'sara' ? 'sara' : 'rami') + '"]', whose); if (b.getAttribute('aria-pressed') !== 'true') b.classList.add('news'); }
       if (m.kind === 'away') { tell(m.to === 'Google Maps' ? 'Here the real app opens Google Maps with the way.' : 'Here the real app opens another page.'); clearTimeout(calm); calm = setTimeout(() => { if (yours) tell(viz.dataset.yours); }, 5000); }
     });
-    bTake.addEventListener('click', () => { if (yours) { back(); tell(first); mark(0); send({ do: 'auto' }); state = 'play'; } else take(); face(); });
+    bTake.addEventListener('click', () => { if (film && !ready) { if (!told) open(); return; } if (film) { shut(); return face(); } if (yours) { back(); tell(first); mark(0); send({ do: 'auto' }); state = 'play'; } else take(); face(); });
     const face = () => {   // on a small screen the buttons sit under the window: bring what they changed back into sight
       const r = win.getBoundingClientRect(); if (L.vw > 1180 || (r.top > -4 && r.bottom < L.vh + 4)) return;
       scrollTo({ top: scrollY + viz.getBoundingClientRect().top - 6, behavior: reduce ? 'auto' : 'smooth' });
     };
     if (whose) whose.addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) { hold(b.dataset.who); send({ do: 'look', who: b.dataset.who }); buzz(8); face(); } });
     bPause.addEventListener('click', () => { held = !held; bPause.textContent = held ? 'Play' : 'Pause'; run(); });
+    const open = () => { film.pause(); buzz(14); wake(); face(); };
+    if (film) {
+      const net = navigator.connection || {}; if (net.saveData) held = true;
+      film.muted = film.loop = film.playsInline = true; film.preload = 'auto'; film.width = 744; film.height = 1240; film.className = 'film'; film.disablePictureInPicture = true; film.setAttribute('muted', ''); film.setAttribute('playsinline', ''); film.setAttribute('aria-label', 'Film of ' + name);
+      const tap = document.createElement('button'); tap.type = 'button'; tap.className = 'cover'; tap.setAttribute('aria-label', 'Open ' + name + ' itself'); tap.addEventListener('click', () => { if (!told) open(); });
+      $('.post', win).closest('picture').after(film, tap); $('.viz-note', viz).textContent = viz.dataset.filmNote; bTake.hidden = bPause.hidden = false; stage();
+      film.addEventListener('playing', () => win.classList.add('rolls')); film.addEventListener('timeupdate', caption); film.addEventListener('seeked', caption);
+      new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); reel(); } }, { rootMargin: '900px 0px' }).observe(win);
+    }
     whileVisible(win, (v) => {
       seen = v; run(); clearTimeout(away);
-      if (!v && yours) away = setTimeout(() => { if (!seen && yours) { set(false); send({ do: 'auto' }); state = ''; run(); } }, 20000);   // left alone, it goes back to playing
+      if (!v && yours) away = setTimeout(() => { if (!seen && yours) { if (film) return shut(); set(false); send({ do: 'auto' }); state = ''; run(); } }, 20000);   // left alone, it goes back to playing
     });
     Still.fns.push(run); setInterval(() => { if (seen && !document.hidden) run(); }, 120);
     document.addEventListener('visibilitychange', run);
     layoutFns.push(size); addEventListener('resize', () => requestAnimationFrame(size));
     // The heavy files are fetched quietly from the first scroll on, unless the visitor saves data.
     const net = navigator.connection || {};
-    if (ahead && !net.saveData && !/2g/.test(net.effectiveType || '')) addEventListener('scroll', bring, { once: true, passive: true });
-    new MutationObserver(() => send({ do: 'theme', name: night() })).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+    if (ahead && !film && !net.saveData && !/2g/.test(net.effectiveType || '')) addEventListener('scroll', bring, { once: true, passive: true });
+    new MutationObserver(() => { send({ do: 'theme', name: night() }); if (film && film.dataset.src) reel(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   });
 
   /* ================= experience rows: fill from the side you enter ================= */
