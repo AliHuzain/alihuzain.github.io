@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lagta, two phones</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent;touch-action:none;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}</style>
+<script>
+// The page around this one plays, pauses and hears the story through messages; only that page is listened to.
+var early=[];
+window.liveSay=function(m){parent.postMessage({live:JSON.parse(m)},'*')};
+addEventListener('message',function(e){if((e.source!==parent&&e.source!==window)||!e.data||!e.data.liveDo)return;var m=JSON.stringify(e.data.liveDo);window.liveHear?window.liveHear(m):early.push(m)});
+Object.defineProperty(window,'liveHear',{configurable:true,get:function(){return this._h},set:function(f){this._h=f;early.splice(0).forEach(function(m){f(m)})}});
+</script>
+</head>
+<body><script src="roads.js"></script><script src="flutter_bootstrap.js" async></script></body>
+</html>

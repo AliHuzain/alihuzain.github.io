@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Ali OS, a live demo</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e3e9e6">
+<script src="memory.js"></script>
+<script src="lists.js"></script>
+<script src="demo.js"></script>
+<link rel="icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="os.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-today" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-clients" viewBox="0 0 24 24"><path d="M4 9h16l-1.2-4.2A1 1 0 0 0 17.800 4H6.200a1 1 0 0 0-1 .8zM5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M9.500 20v-6h5v6"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4.500 4v-4H4z"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.500c2.200.8 3.500 2.800 3.500 5.500"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 4c4.700 0 8.500 3.100 8.500 7s-3.800 7-8.500 7c-.9 0-1.800-.1-2.600-.3L5 20l.9-3.700C4.400 15 3.500 13.100 3.500 11c0-3.900 3.800-7 8.500-7z"/></symbol>
+  <symbol id="i-designs" viewBox="0 0 24 24"><path d="M3.500 5h17v14h-17zM3.500 9h17M8 5v4"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 1.800-2M4 12l1 1 1.800-2M4 18l1 1 1.800-2"/></symbol>
+  <symbol id="i-money" viewBox="0 0 24 24"><path d="M3.500 6.500h17v11h-17z"/><circle cx="12" cy="12" r="2.600"/></symbol>
+  <symbol id="i-skills" viewBox="0 0 24 24"><path d="M12 3.500 20 8l-8 4.500L4 8zM4 12l8 4.500L20 12M4 16l8 4.500L20 16"/></symbol>
+  <symbol id="i-engines" viewBox="0 0 24 24"><path d="M7 7h10v10H7zM10 3.500V7M14 3.500V7M10 17v3.500M14 17v3.500M3.500 10H7M3.500 14H7M17 10h3.500M17 14h3.500"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-plugins" viewBox="0 0 24 24"><path d="M9 3.500V8M15 3.500V8M6 8h12v3.500a6 6 0 0 1-12 0zM12 17.500v3"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 6v12M15.500 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.500h3l1.500 4.500-2 1.500a12 12 0 0 0 6 6l1.500-2 4.500 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5.500a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.500 5.500h17v13h-17zM3.500 7l8.500 6 8.500-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.200-4A8 8 0 1 1 8.200 19zM9 8.500c-.6 2.800 3.200 6.700 6 6.300l.6-1.600-2-1.200-.9.900c-1-.4-1.900-1.300-2.300-2.300l.9-.9L10.300 8z"/></symbol>
+</svg>
+
+<div class="lock" id="lock" hidden>
+  <form class="lock__in" id="lockform">
+    <img src="img/p-ali.webp" alt="" width="88" height="88">
+    <h1>Ali OS</h1>
+    <p>Type your key once. It stays on this device only.</p>
+    <label class="field">Key<input type="password" id="keyin" autocomplete="current-password" autocapitalize="none" required></label>
+    <p class="err" id="lockerr" role="alert" hidden></p>
+    <button class="btn btn--go" type="submit">Open the studio</button>
+  </form>
+</div>
+
+<div class="app">
+  <nav class="side" aria-label="Ali OS">
+    <a class="me" href="#home"><img src="img/p-ali.webp" alt="" width="40" height="40"><span><b>Ali OS</b><span id="side-state"></span></span></a>
+    <div class="nav" id="nav"></div>
+    <div class="side__use" id="side-usage"></div>
+  </nav>
+
+  <div class="page">
+    <header class="bar">
+      <button class="icon" type="button" id="back" aria-label="Back" hidden><svg><use href="#i-back"/></svg></button>
+      <div class="bar__t"><b id="title">Today</b><span class="live" id="live"><i></i><span id="sync">Opening</span></span></div>
+      <button class="icon" type="button" id="theme"><svg><use href="#i-moon"/></svg></button>
+      <button class="btn btn--stop" type="button" id="run" aria-pressed="false"><svg><use href="#i-pause"/></svg><span>Stop</span></button>
+    </header>
+    <p class="notice" id="notice" hidden></p>
+
+    <main id="main">
+      <section class="view" id="v-home">
+        <div class="today">
+          <div class="today__say"><h1 id="say">Opening the studio</h1><p id="say2"></p></div>
+          <div class="today__you" id="you"></div>
+          <div class="today__studio">
+            <div class="studio" id="studio" role="group" aria-label="The studio: your team at their desks">
+              <canvas aria-hidden="true"></canvas>
+              <div class="studio__names" id="names"></div>
+            </div>
+            <ul class="legend" id="legend"></ul>
+          </div>
+          <div class="today__line"><ol class="line" id="line" aria-label="Clients at each step"></ol></div>
+          <div class="today__live"><div class="head"><h2>Just now</h2><a class="more" href="#feed">The whole team</a></div><ul class="feed" id="feed-short"></ul></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-leads">
+        <div class="tools"><input class="in" type="search" id="lead-q" placeholder="Search clients" aria-label="Search clients" enterkeyhint="search"><div class="seg" id="lead-seg" role="group" aria-label="Show"></div></div>
+        <div id="leads"></div>
+        <details class="add"><summary>Add a business yourself</summary>
+          <form class="form" id="leadform">
+            <label class="field">Name<input name="name" required></label>
+            <label class="field">Kind<select name="kind"><option>gym</option><option>restaurant</option><option>cafe</option><option>clinic</option><option>salon</option><option>shop</option><option>other</option></select></label>
+            <label class="field">Area<input name="area"></label>
+            <label class="field">Their website<input name="website" type="url" inputmode="url" placeholder="https://" dir="ltr"></label>
+            <label class="field">Email<input name="email" type="email" dir="ltr"></label>
+            <label class="field">Phone or WhatsApp<input name="phone" type="tel" dir="ltr"></label>
+            <label class="field">Instagram<input name="instagram" autocapitalize="none" dir="ltr"></label>
+            <label class="field">Google Maps link<input name="maps_url" type="url" inputmode="url" dir="ltr"></label>
+            <button class="btn btn--go" type="submit">Add business</button>
+          </form></details>
+      </section>
+
+      <section class="view" id="v-client"></section>
+      <section class="view" id="v-inbox"><ul class="rows" id="threads"></ul></section>
+
+      <section class="view" id="v-feed">
+        <ul class="crew" id="crew"></ul>
+        <div class="cols"><div><h2>Plan usage</h2><div class="usage" id="usage"></div></div><div><h2>Every step</h2><ul class="feed" id="feed"></ul></div></div>
+      </section>
+      <section class="view" id="v-agent"></section>
+
+      <section class="view" id="v-chat">
+        <div class="chat">
+          <div class="chat__top" id="chat-top"></div>
+          <div class="chat__log" id="chat-log" role="log" aria-live="polite"></div>
+          <form class="chat__in" id="chatform"><textarea class="in" id="chatin" rows="1" placeholder="Write a message" aria-label="Message" enterkeyhint="send" dir="auto"></textarea><button class="btn btn--go" type="submit">Send</button></form>
+        </div>
+      </section>
+
+      <section class="view" id="v-builds"><ul class="designs" id="builds"></ul></section>
+      <section class="view" id="v-tasks"><div class="tools"><div class="seg" id="task-seg" role="group" aria-label="Show"></div></div><ul class="rows" id="tasks"></ul></section>
+
+      <section class="view" id="v-money">
+        <dl class="sums" id="sums"></dl>
+        <div class="chart" id="chart"></div>
+        <form class="form panel" id="moneyform">
+          <label class="field">Type<select name="type"><option value="expense">Cost</option><option value="income">Income</option></select></label>
+          <label class="field">Amount<input name="amount" type="number" step="0.01" min="0" inputmode="decimal" required></label>
+          <label class="field">Currency<select name="currency"><option>JOD</option><option>USD</option></select></label>
+          <label class="field">For<select name="category"><option value="claude">Claude</option><option value="opencode">OpenCode</option><option value="hosting">Hosting</option><option value="domain">Domain</option><option value="whatsapp">WhatsApp</option><option value="website_sale">Website sale</option><option value="monthly_care">Monthly care</option><option value="other">Other</option></select></label>
+          <label class="field">Date<input name="date" type="date"></label>
+          <label class="field">Client<input name="lead" list="clientnames"></label>
+          <label class="field">Note<input name="note"></label>
+          <button class="btn btn--go" type="submit">Record</button>
+        </form><datalist id="clientnames"></datalist>
+        <ul class="rows" id="moneyrows"></ul>
+      </section>
+
+      <section class="view" id="v-skills">
+        <div class="tools"><input class="in" type="search" id="sk-q" placeholder="Search skills" aria-label="Search skills" enterkeyhint="search"></div>
+        <ul class="rows" id="skills"></ul>
+        <details class="add"><summary>Add a skill from GitHub</summary>
+          <form class="form" id="skillform"><label class="field">Repo or link<input name="src" placeholder="owner/repo" autocapitalize="none" required dir="ltr"></label><label class="field">Why we need it<input name="why"></label><button class="btn btn--go" type="submit">Add skill</button></form>
+          <p class="hint" id="skill-libs"></p></details>
+      </section>
+
+      <section class="view" id="v-engines"><div class="cols cols--3" id="engines"></div>
+        <details class="add" id="oc-box"><summary>OpenCode on your computer</summary>
+          <p class="hint">Optional. On the Mac run <code dir="ltr">opencode serve --port 4096 --cors <span id="origin"></span></code>, then connect from that same computer.</p>
+          <div class="form"><label class="field">Server address<input id="oc-url" dir="ltr" autocapitalize="none"></label><label class="field">Password, if it has one<input id="oc-pass" type="password" dir="ltr"></label><button class="btn" type="button" id="oc-save">Connect</button></div>
+          <p class="hint" id="oc-state">Not connected.</p><ul class="feed" id="oc-events"></ul></details>
+      </section>
+
+      <section class="view" id="v-plugins"><div id="plugins"></div>
+        <details class="add"><summary>Add a plugin</summary>
+          <form class="form" id="plugform"><label class="field">GitHub repo<input name="repo" placeholder="owner/repo" autocapitalize="none" required dir="ltr"></label><label class="field">Plugin id<input name="id" placeholder="name@marketplace" autocapitalize="none" required dir="ltr"></label><button class="btn btn--go" type="submit">Add plugin</button></form></details>
+      </section>
+
+      <section class="view" id="v-settings">
+        <h2>Rules of work</h2><p class="hint">The team reads these before every job.</p><div class="sets" id="rules"></div>
+        <h2>Models</h2><p class="hint">Who runs on what, and how hard they think. Higher effort is more thorough and uses your plan faster.</p><div class="sets" id="models"></div>
+        <h2>OpenCode Go</h2><div class="panel" id="oc-account"></div>
+        <div class="cols"><div><h2>Design libraries</h2><p class="hint">Layla picks from the ones that are on.</p><ul class="rows" id="lib-design_libraries"></ul>
+            <form class="form" data-lib="design_libraries"><label class="field">Name<input name="name" required></label><label class="field">Link<input name="url" inputmode="url" required dir="ltr"></label><button class="btn" type="submit">Add library</button></form></div>
+          <div><h2>Skill libraries</h2><p class="hint">Where new skills come from.</p><ul class="rows" id="lib-skill_libraries"></ul>
+            <form class="form" data-lib="skill_libraries"><label class="field">Name<input name="name" required></label><label class="field">Link<input name="url" inputmode="url" required dir="ltr"></label><button class="btn" type="submit">Add library</button></form></div></div>
+        <h2>Where the team runs</h2><div class="panel"><p>In the cloud: a scheduled session runs Omar a few times a day and stops after six jobs. On a computer, a Python worker keeps going all day.</p></div>
+        <h2>This device</h2>
+        <div class="panel form"><label class="field">Look<select id="set-theme"><option value="">Same as the phone</option><option value="day">Day</option><option value="night">Night</option></select></label><label class="field">Refresh every<select id="poll"><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="60">Minute</option><option value="0">Only when I ask</option></select></label><button class="btn" type="button" id="refresh">Refresh now</button><button class="btn" type="button" id="logout">Lock this device</button></div>
+        <p class="hint">On iPhone, open this page in Safari, tap Share, then Add to Home Screen. It opens like an app.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="Pages" id="tabs"></nav>
+<dialog class="sheet" id="sheet" aria-label="All pages"><div class="sheet__grab" aria-hidden="true"></div><div class="sheet__in" id="sheet-in"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="studio.js" defer></script>
+<script src="os.js" defer></script>
+</body>
+</html>

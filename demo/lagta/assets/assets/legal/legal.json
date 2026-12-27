@@ -1,0 +1,729 @@
+{
+  "updated": "2026-12-27",
+  "en": {
+    "privacy": {
+      "title": "Privacy policy",
+      "lede": "What we keep about you, why, who else sees it, and how to take it back.",
+      "sections": [
+        {
+          "id": "short",
+          "title": "The short version",
+          "body": [
+            [
+              "We do not sell your data, and there is no advertising or tracking code in the app or on our website.",
+              "We do not keep pictures of your ID or your face.",
+              "Your card number goes to the payment company only. We never see it.",
+              "Nobody you deal with sees your phone number or your email. They see your location only while you share it with them yourself.",
+              "You can ask us for a copy of your data, a correction, or to erase it."
+            ]
+          ]
+        },
+        {
+          "id": "who",
+          "title": "Who this page is from",
+          "body": [
+            "Lagta (لقطة) runs the app and its website, and is responsible for your data in both. For anything on this page, write to hello@lagta.invalid.",
+            "This page follows Jordan's Personal Data Protection Law No. 24 of 2023."
+          ]
+        },
+        {
+          "id": "keep",
+          "title": "What we keep",
+          "body": [
+            [
+              "Your account: your name, Jordanian mobile number and city, and your email if you add one.",
+              "Your ID check: that it was done, when, its result and the reason for that result.",
+              "What you sell: your listings, their photos, prices and area, and your store's name and pictures. For a business, also its legal name and registration number.",
+              "Your deals: offers, orders, reviews, reports and warnings, and your chats with the photos in them.",
+              "Your money: payments, wallet movements, the CliQ account you withdraw to, and the screenshot of a CliQ transfer when you pay that way.",
+              "A store's saved card: its type, last four digits and expiry date. Never the full number.",
+              "Your phone: a coded mark that tells it from other phones, and whether it is an iPhone, an Android phone or a browser.",
+              "Each sign-in: the time, the network address (IP), the phone and the result.",
+              "Addresses you save, such as home, work and office: the kind or name, the area, the point on the map and your note. Only you see them in the app.",
+              "If you turn on notifications: the address your phone or browser gives us to send them to.",
+              "When you were last in the app."
+            ],
+            "Your language, light or dark mode, and the place you browse from are saved on your phone only."
+          ]
+        },
+        {
+          "id": "never",
+          "title": "What we do not keep",
+          "body": [
+            [
+              "Pictures of your ID or face. You give them to Veriff, the company that checks them, and we get the result.",
+              "Full card numbers and security codes.",
+              "Where you are. If you use your current or live location to browse, the exact place stays on your phone, and we get only the name of the area, to sort items by distance. The map is our own, so no map company hears about it. When a buyer and a seller meet to pay, each phone sends its location every few seconds while the meeting page is open, if you allow it. We delete it right after the check and keep only whether you were together and how far apart.",
+              "Your live location in a chat, only if you press share, for 15 minutes or an hour. You can share it from when the price is accepted until the item changes hands. Only the other person in that chat sees it, on our map, with your speed and the time you need. We keep only your last place, never the way you took, and use it to find the way and the time on our own server. You can stop at any moment. If you open the meeting point in Google Maps, Google gets that point.",
+              "The meeting point you two agree on in a chat. Only the two of you see it.",
+              "Your contacts. The app never asks for them."
+            ]
+          ]
+        },
+        {
+          "id": "why",
+          "title": "Why we use it",
+          "body": [
+            [
+              "To open your account and know that it is you.",
+              "To run a sale: show the listing, carry the chat, hold the payment and pay the seller.",
+              "To keep people safe: check IDs, stop scams, keep banned people out, and find out what happened when someone complains.",
+              "To show you listings in your language, with your city first.",
+              "To keep the records the law asks for."
+            ],
+            "We use your data because you agreed when you made your account, because a sale cannot run without it, or because the law asks for it. If we want to use it for something new, we ask you first."
+          ]
+        },
+        {
+          "id": "automatic",
+          "title": "What the app decides by itself",
+          "body": [
+            [
+              "Every picture you upload is checked, and refused if it looks made or changed by AI.",
+              "Chat messages are checked for phone numbers, emails, links and social accounts. A message with one is not delivered. You get three warnings, and the fourth time closes the account.",
+              "An unpaid fee on a sale pauses the account after 72 hours, until it is paid."
+            ],
+            "If you think the app got it wrong, write to us and a person will look at it."
+          ]
+        },
+        {
+          "id": "sees",
+          "title": "Who sees your data",
+          "body": [
+            [
+              "Other people in the app see your name, your listings and store, and the reviews you wrote. In a chat, the other person also sees whether you are online and when you were last in the app.",
+              "A store you buy from can put your name on its invoice.",
+              "Our team sees what its work needs. To open a person's full file or read their chats, a team member writes the reason and a second one approves. It stays open for one hour, and every opening is recorded.",
+              "The police or a court, only when the law obliges us. That can include your name, number, sign-ins, chats and orders."
+            ]
+          ]
+        },
+        {
+          "id": "companies",
+          "title": "Companies that work for us",
+          "body": [
+            "Each one gets only what its job needs:",
+            [
+              "Veriff checks IDs. You give it your ID and a live selfie.",
+              "A licensed payment company takes your card and your payment. We add its name here before card payments open.",
+              "Hive checks pictures for AI. It gets each picture you upload, including a transfer screenshot, without your name.",
+              "Twilio sends codes by text message, and Resend by email. They get your number or your email, and the code.",
+              "Microsoft Azure Translator gets the title and description of published listings, and nothing about you.",
+              "The company behind your phone or browser (Google, Apple, Mozilla or Microsoft) delivers notifications if you turn them on. In the phone app it gets the notification's text. In a browser the text is encrypted and it cannot read it.",
+              "Railway runs our servers."
+            ],
+            "Our servers and some of these companies are outside Jordan, in countries that may protect data less than Jordan's law does. By making an account you agree that your data goes there for the jobs above.",
+            "The app is still in a private trial, so not all of these companies are connected yet. In the trial, sign-in codes go to our team's email with the number they are for."
+          ]
+        },
+        {
+          "id": "long",
+          "title": "How long we keep it",
+          "body": [
+            [
+              "Your location at a meeting: minutes.",
+              "Your live location in a chat: deleted when you stop, and at the latest a minute after the time you chose is over or the item changes hands. The meeting point goes when the item changes hands.",
+              "An address you saved: until you delete it.",
+              "The address for notifications: until you turn them off or sign out.",
+              "Sign-in records: 12 months, or longer while an account is banned.",
+              "Screenshots of transfers: 180 days after the order closes.",
+              "Everything else: as long as your account is open. If you take a message back, the other person can no longer read it, but we keep it in case of a scam."
+            ],
+            "When you close your account, we erase your profile and personal details within 30 days. Some records have to stay longer, without your name and number:",
+            [
+              "Payments and withdrawals: 5 years after the sale.",
+              "The result of your ID check, and our record of what was done on the account: 5 years.",
+              "The chat of a finished sale: two years.",
+              "Reports: two years after we close them."
+            ],
+            "If an account was banned, we keep its number and the marks of its phones, so the ban holds."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "Your rights",
+          "body": [
+            "You can ask us to:",
+            [
+              "tell you what we have about you, and give you a copy, also one you can take to another service;",
+              "correct or update it;",
+              "erase it or hide it;",
+              "use it only for some things, or stop a use you object to;",
+              "stop using what you agreed to before. Without the ID check, for example, you can browse but not buy or sell."
+            ],
+            "To close your account or ask for any of these, write to hello@lagta.invalid with the mobile number on your account. We first make sure it is you. It is free.",
+            "If our answer does not satisfy you, you can complain to the Personal Data Protection Unit at the Ministry of Digital Economy and Entrepreneurship."
+          ]
+        },
+        {
+          "id": "protect",
+          "title": "How we protect it",
+          "body": [
+            [
+              "Everything between your phone and our servers travels encrypted.",
+              "Passwords, sign-in codes and the mark of your phone are stored in a form that cannot be read back.",
+              "Our team signs in with two steps, and each person can do only what their job needs."
+            ],
+            "If your data is ever exposed in a way that could seriously harm you, we tell you within 24 hours of finding out, and the Personal Data Protection Unit within 72."
+          ]
+        },
+        {
+          "id": "age",
+          "title": "Under 18",
+          "body": [
+            "Lagta is for people aged 18 and over. If we learn that an account belongs to someone younger, we close it and erase its data."
+          ]
+        },
+        {
+          "id": "site",
+          "title": "Our website",
+          "body": [
+            "The website has no accounts and no cookies, and does not follow you. Its font comes from Google, which sees your network address (IP) when the page opens."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "When this page changes",
+          "body": [
+            "We change the date at the top. This page is in Arabic and English. If the two differ, the Arabic one counts."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "lede": "The rules for buying and selling on Lagta. By making an account you agree to them.",
+      "sections": [
+        {
+          "id": "role",
+          "title": "What Lagta is",
+          "body": [
+            "Lagta (لقطة) is a marketplace for Jordan. People and stores sell on it, and people buy from them. The sale is between the buyer and the seller. We are not the seller, and we do not see the item before you do.",
+            "Our part is to check who people are, carry the chat, hold the money of a sale paid in the app, and decide when the two sides disagree about it."
+          ]
+        },
+        {
+          "id": "account",
+          "title": "Your account",
+          "body": [
+            [
+              "You must be 18 or older, in Jordan when you sign up, and have a Jordanian mobile number.",
+              "Before you buy or sell, you show a Jordanian ID or a passport and take a live selfie. The ID must be yours.",
+              "Each person has one seller account, as a person or as a business.",
+              "Keep your codes to yourself. Our team never asks for them. What happens through your account is your responsibility, so tell us at once if someone else got into it."
+            ]
+          ]
+        },
+        {
+          "id": "selling",
+          "title": "Selling",
+          "body": [
+            [
+              "Sell only what is yours to sell, and describe it truthfully, with its faults.",
+              "Use photos you took of the item itself. Photos made or changed by AI are refused.",
+              "A published listing stays until the item is sold. You can edit it. To take it down for another reason, ask us.",
+              "While someone is buying an item, its price, photos and description cannot change."
+            ]
+          ]
+        },
+        {
+          "id": "stores",
+          "title": "Stores",
+          "body": [
+            "A person who sells as an individual pays nothing to list. A store pays a monthly subscription. Before a store gives its card, we show the free period, the monthly amount and the day of the first payment.",
+            "A store can stop its subscription at any time, and stays open to the end of what it paid for. If a payment fails, we try again for seven days, then hide the store's items until it is paid. Nothing is deleted.",
+            "A store is responsible for its own licences, taxes and invoices."
+          ]
+        },
+        {
+          "id": "banned",
+          "title": "What you cannot sell",
+          "body": [
+            [
+              "Weapons, ammunition and explosives.",
+              "Drugs, medicines and medical devices.",
+              "Alcohol, tobacco and vapes.",
+              "Animals.",
+              "Stolen or fake goods, and copies of other people's work.",
+              "Accounts, IDs, other people's data, and money or cryptocurrency.",
+              "Anything else the law in Jordan does not allow."
+            ],
+            "We take such listings down, and may close the account."
+          ]
+        },
+        {
+          "id": "paying",
+          "title": "Paying and our fee",
+          "body": [
+            [
+              "You pay in the app by card, CliQ or your wallet, in Jordanian dinars.",
+              "The buyer pays our service fee: 3% of the item's price after any discount, at least 0.250 JOD and at most 15 JOD. Delivery, if any, is a line of its own. You see the total before you pay.",
+              "An unpaid order waits 30 minutes, then it is cancelled.",
+              "A CliQ transfer that we cannot confirm within 24 hours cancels the order, and what arrived is returned in full."
+            ]
+          ]
+        },
+        {
+          "id": "release",
+          "title": "When the seller gets the money",
+          "body": [
+            "We hold the money of a sale paid in the app. It becomes the seller's when the buyer confirms receiving the item, or 48 hours after the handover if the buyer reports no problem.",
+            "Check the item before you confirm. Once you confirm, the money goes to the seller."
+          ]
+        },
+        {
+          "id": "refunds",
+          "title": "Cancelling and refunds",
+          "body": [
+            [
+              "Before you pay, you can cancel the order yourself.",
+              "Within 24 hours of the payment, the seller can call the sale off by writing to us, and you get everything back.",
+              "If the item is not as described, do not confirm it. Write to us with the order code within 48 hours of the handover. We read what both sides say and decide who gets the money.",
+              "A full refund includes our service fee. A card refund goes back to the same card, and the bank decides how many days it takes."
+            ],
+            "Nothing here takes away a right that Jordan's consumer protection law gives you."
+          ]
+        },
+        {
+          "id": "outside",
+          "title": "Sales paid outside the app",
+          "body": [
+            "If you meet someone on Lagta and pay in cash or any other way outside the app, we cannot protect that payment or return it.",
+            "Our fee on that sale is still due, and it is the same 3%, from 0.250 to 15 JOD. The buyer or the seller can pay it, within 72 hours. After that, listing, buying, new chats and withdrawals are paused for both until it is paid. A buyer who says they did not buy the item is not paused for it."
+          ]
+        },
+        {
+          "id": "wallet",
+          "title": "Your wallet",
+          "body": [
+            [
+              "The wallet holds your balance in the app. It is not a bank account and earns no interest.",
+              "You can withdraw to CliQ from 5 JOD. The fee is 1 JOD up to 100 JOD, 0.250 JOD more for each further 100, and never more than 2 JOD.",
+              "If you see a movement that you did not make, freeze the wallet and report it from the wallet page."
+            ]
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "Chats and behaviour",
+          "body": [
+            [
+              "Keep the deal in the app. Phone numbers, emails, links and social accounts are not delivered in chats. After three warnings, the next one closes the account.",
+              "No insults, threats, harassment or pressure.",
+              "No fake accounts, fake orders, or buying from yourself to raise a rating.",
+              "Report anyone who breaks these rules. We do not tell them who reported."
+            ]
+          ]
+        },
+        {
+          "id": "reviews",
+          "title": "Reviews",
+          "body": [
+            "Only a buyer who finished a sale can review it, and only once. Write what really happened. Nobody may offer money or threaten someone for a review. We remove a review that breaks these terms, not one that is only unkind."
+          ]
+        },
+        {
+          "id": "posts",
+          "title": "Your photos and words",
+          "body": [
+            "They stay yours. By posting them you let us show them in the app, resize the pictures and translate the words, for as long as they are on Lagta.",
+            "Listings are translated automatically, and a translation can be wrong. The seller's own words are one tap away, and they are the ones that count."
+          ]
+        },
+        {
+          "id": "closing",
+          "title": "Pausing and closing accounts",
+          "body": [
+            "We can pause or close an account that breaks these terms, puts others at risk, or uses someone else's identity. A ban covers the number and the phones used with it. If you think we got it wrong, write to us and a person will look again.",
+            "You can close your own account at any time by writing to us. Money that is yours stays yours: we pay it out once open orders, disputes and fees are settled."
+          ]
+        },
+        {
+          "id": "responsibility",
+          "title": "Who is responsible for what",
+          "body": [
+            "The seller is responsible for the item and for what they say about it. The buyer is responsible for checking it before confirming. We are responsible for our own part, and for our own mistakes.",
+            "We work to keep the app running and to keep dishonest people out, but we cannot promise that it never stops or that everyone on it is honest. Nothing here limits a responsibility that the law does not let us limit."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "When these terms change",
+          "body": [
+            "We change the date at the top. An order keeps the terms it was made under. This page is in Arabic and English. If the two differ, the Arabic one counts."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "Law and contact",
+          "body": [
+            "The law of the Hashemite Kingdom of Jordan applies, and its courts decide what we cannot settle together. Write to us first at hello@lagta.invalid. Most things are solved there."
+          ]
+        }
+      ]
+    }
+  },
+  "ar": {
+    "privacy": {
+      "title": "سياسة الخصوصية",
+      "lede": "ما الذي نحتفظ به عنك، ولماذا، ومن يراه غيرنا، وكيف تسترده.",
+      "sections": [
+        {
+          "id": "short",
+          "title": "باختصار",
+          "body": [
+            [
+              "لا نبيع بياناتك، ولا يوجد في التطبيق أو في موقعنا أي كود للإعلانات أو التتبع.",
+              "لا نحتفظ بصور هويتك أو وجهك.",
+              "رقم بطاقتك يذهب إلى شركة الدفع فقط، ولا نراه أبدا.",
+              "لا يرى من تتعامل معه رقم هاتفك ولا بريدك الإلكتروني. ولا يرى موقعك إلا ما دمت تشاركه معه بنفسك.",
+              "يمكنك أن تطلب منا نسخة من بياناتك أو تصحيحها أو حذفها."
+            ]
+          ]
+        },
+        {
+          "id": "who",
+          "title": "من نحن",
+          "body": [
+            "لقطة (Lagta) هي من يدير التطبيق وموقعه، وهي المسؤولة عن بياناتك فيهما. لأي سؤال عن هذه الصفحة راسلنا على hello@lagta.invalid.",
+            "تتبع هذه الصفحة قانون حماية البيانات الشخصية الأردني رقم 24 لسنة 2023."
+          ]
+        },
+        {
+          "id": "keep",
+          "title": "ما الذي نحتفظ به",
+          "body": [
+            [
+              "حسابك: اسمك ورقم هاتفك الأردني ومدينتك، وبريدك الإلكتروني إن أضفته.",
+              "توثيق هويتك: أنه تم، ومتى، ونتيجته وسبب هذه النتيجة.",
+              "ما تبيعه: إعلاناتك وصورها وأسعارها ومنطقتها، واسم متجرك وصوره. وللشركات أيضا الاسم القانوني ورقم التسجيل.",
+              "صفقاتك: العروض والطلبات والتقييمات والبلاغات والتنبيهات، ومحادثاتك مع الصور التي فيها.",
+              "أموالك: الدفعات وحركات المحفظة وحساب كليك الذي تسحب إليه، وصورة تحويل كليك إن دفعت به.",
+              "بطاقة المتجر المحفوظة: نوعها وآخر أربعة أرقام منها وتاريخ انتهائها، وليس رقمها الكامل أبدا.",
+              "هاتفك: علامة مشفرة تميزه عن غيره، وهل هو آيفون أو أندرويد أو متصفح.",
+              "كل تسجيل دخول: وقته وعنوان الشبكة (IP) والهاتف والنتيجة.",
+              "العناوين التي تحفظها، مثل البيت والشغل والمكتب: نوعها أو اسمها والمنطقة والنقطة على الخريطة وملاحظتك. لا يراها في التطبيق غيرك.",
+              "إن فعلت الإشعارات: العنوان الذي يعطينا إياه هاتفك أو متصفحك لنرسلها إليه.",
+              "آخر وقت كنت فيه في التطبيق."
+            ],
+            "أما لغتك والوضع الفاتح أو الداكن والمكان الذي تتصفح منه فمحفوظة على هاتفك فقط."
+          ]
+        },
+        {
+          "id": "never",
+          "title": "ما الذي لا نحتفظ به",
+          "body": [
+            [
+              "صور هويتك أو وجهك. أنت تعطيها لشركة Veriff التي تفحصها، وتصلنا النتيجة فقط.",
+              "رقم البطاقة الكامل ورمز الأمان.",
+              "موقعك. إن استخدمت موقعك الحالي أو المباشر للتصفح يبقى المكان الدقيق على هاتفك، ولا يصلنا إلا اسم المنطقة لترتيب الإعلانات حسب المسافة. والخريطة خريطتنا، فلا تعرف به أي شركة خرائط. وعندما يلتقي المشتري والبائع للدفع، يرسل كل هاتف موقعه كل بضع ثوان ما دامت صفحة اللقاء مفتوحة، إن سمحت بذلك. نحذفه بعد الفحص مباشرة، ونحتفظ فقط بأنكما كنتما معا أم لا والمسافة بينكما.",
+              "موقعك المباشر في المحادثة، فقط إن ضغطت على المشاركة، لمدة 15 دقيقة أو ساعة. يمكنك مشاركته من قبول السعر حتى تسليم الغرض. لا يراه إلا الطرف الآخر في تلك المحادثة، على خريطتنا، مع سرعتك والوقت الذي تحتاجه للوصول. نحتفظ بآخر مكان لك فقط وليس بالطريق الذي سلكته، ونستخدمه لحساب الطريق والوقت على خادمنا. ويمكنك إيقافه في أي لحظة. وإن فتحت نقطة اللقاء في خرائط Google تصل تلك النقطة إلى Google.",
+              "نقطة اللقاء التي تتفقان عليها في المحادثة. لا يراها غيركما.",
+              "جهات اتصالك. لا يطلبها التطبيق أبدا."
+            ]
+          ]
+        },
+        {
+          "id": "why",
+          "title": "لماذا نستخدمها",
+          "body": [
+            [
+              "لفتح حسابك والتأكد من أنك أنت.",
+              "لإتمام البيع: عرض الإعلان ونقل المحادثة وحفظ المبلغ والدفع للبائع.",
+              "لحماية الناس: توثيق الهويات ومنع الاحتيال وإبعاد المحظورين، ومعرفة ما حدث عندما يشتكي أحد.",
+              "لعرض الإعلانات بلغتك، ومدينتك أولا.",
+              "لحفظ السجلات التي يطلبها القانون."
+            ],
+            "نستخدم بياناتك لأنك وافقت عندما فتحت حسابك، أو لأن البيع لا يتم بدونها، أو لأن القانون يطلبها. وإن أردنا استخدامها لشيء جديد نسألك أولا."
+          ]
+        },
+        {
+          "id": "automatic",
+          "title": "ما الذي يقرره التطبيق وحده",
+          "body": [
+            [
+              "كل صورة ترفعها تفحص، وترفض إن ظهر أنها مصنوعة أو معدلة بالذكاء الاصطناعي.",
+              "تفحص رسائل المحادثات بحثا عن أرقام الهواتف والبريد والروابط وحسابات التواصل. والرسالة التي فيها شيء من ذلك لا تصل. لك ثلاثة تنبيهات، وفي المرة الرابعة يغلق الحساب.",
+              "رسوم البيع غير المدفوعة توقف الحساب بعد 72 ساعة حتى يتم دفعها."
+            ],
+            "إن رأيت أن التطبيق أخطأ، راسلنا وسيراجع الأمر شخص من فريقنا."
+          ]
+        },
+        {
+          "id": "sees",
+          "title": "من يرى بياناتك",
+          "body": [
+            [
+              "الناس في التطبيق يرون اسمك وإعلاناتك ومتجرك والتقييمات التي كتبتها. وفي المحادثة يرى الطرف الآخر أيضا هل أنت متصل ومتى كان آخر ظهور لك.",
+              "المتجر الذي تشتري منه قد يكتب اسمك على فاتورته.",
+              "فريقنا يرى ما يحتاجه عمله. ولفتح ملف شخص كامل أو قراءة محادثاته، يكتب الموظف السبب ويوافق موظف ثان. ويبقى الملف مفتوحا ساعة واحدة، وتسجل كل مرة يفتح فيها.",
+              "الشرطة أو المحكمة، فقط عندما يلزمنا القانون. وقد يشمل ذلك اسمك ورقمك وتسجيلات دخولك ومحادثاتك وطلباتك."
+            ]
+          ]
+        },
+        {
+          "id": "companies",
+          "title": "الشركات التي تعمل معنا",
+          "body": [
+            "كل شركة يصلها ما يحتاجه عملها فقط:",
+            [
+              "Veriff توثق الهويات. تعطيها أنت هويتك وصورة سيلفي مباشرة.",
+              "شركة دفع مرخصة تأخذ بطاقتك ودفعتك. نضيف اسمها هنا قبل فتح الدفع بالبطاقة.",
+              "Hive تفحص الصور من الذكاء الاصطناعي. تصلها كل صورة ترفعها، ومنها صورة التحويل، بدون اسمك.",
+              "Twilio ترسل الرموز برسالة نصية وResend بالبريد الإلكتروني. يصلهما رقمك أو بريدك، والرمز.",
+              "Microsoft Azure Translator يصلها عنوان الإعلان المنشور ووصفه، ولا شيء عنك.",
+              "الشركة صاحبة هاتفك أو متصفحك (Google أو Apple أو Mozilla أو Microsoft) توصل الإشعارات إن فعلتها. في تطبيق الهاتف يصلها نص الإشعار، وفي المتصفح يكون النص مشفرا ولا تستطيع قراءته.",
+              "Railway تشغل خوادمنا."
+            ],
+            "خوادمنا وبعض هذه الشركات خارج الأردن، في دول قد تحمي البيانات أقل مما يطلبه القانون الأردني. وبفتح حساب توافق على أن تذهب بياناتك إليها للأعمال المذكورة.",
+            "ما زال التطبيق في تجربة خاصة، لذلك لم تربط كل هذه الشركات بعد. وفي التجربة تصل رموز الدخول إلى بريد فريقنا مع الرقم الذي طلبها."
+          ]
+        },
+        {
+          "id": "long",
+          "title": "كم نحتفظ بها",
+          "body": [
+            [
+              "موقعك عند اللقاء: دقائق.",
+              "موقعك المباشر في المحادثة: يحذف عندما توقفه، وبعد دقيقة على الأكثر من انتهاء المدة التي اخترتها أو تسليم الغرض. وتحذف نقطة اللقاء عند تسليم الغرض.",
+              "العنوان الذي حفظته: حتى تحذفه.",
+              "عنوان الإشعارات: حتى توقفها أو تسجل خروجك.",
+              "سجلات الدخول: 12 شهرا، أو أكثر ما دام الحساب محظورا.",
+              "صور التحويلات: 180 يوما بعد إغلاق الطلب.",
+              "كل ما عدا ذلك: ما دام حسابك مفتوحا. وإن سحبت رسالة لا يعود الطرف الآخر يراها، لكننا نحتفظ بها تحسبا للاحتيال."
+            ],
+            "عندما تغلق حسابك نحذف ملفك وبياناتك الشخصية خلال 30 يوما. وتبقى بعض السجلات مدة أطول، بدون اسمك ورقمك:",
+            [
+              "الدفعات والسحوبات: 5 سنوات بعد البيع.",
+              "نتيجة توثيق هويتك، وسجل ما تم على الحساب: 5 سنوات.",
+              "محادثة البيع المكتمل: سنتان.",
+              "البلاغات: سنتان بعد إغلاقها."
+            ],
+            "إن كان الحساب محظورا نحتفظ برقمه وعلامات هواتفه، حتى يبقى الحظر قائما."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "حقوقك",
+          "body": [
+            "يمكنك أن تطلب منا أن:",
+            [
+              "نخبرك بما لدينا عنك ونعطيك نسخة منه، ومنها نسخة تنقلها إلى خدمة أخرى؛",
+              "نصححه أو نحدثه؛",
+              "نحذفه أو نخفيه؛",
+              "نستخدمه لأمور محددة فقط، أو نوقف استخداما تعترض عليه؛",
+              "نتوقف عما وافقت عليه من قبل. فبدون توثيق الهوية مثلا يمكنك التصفح، لكن لا يمكنك الشراء أو البيع."
+            ],
+            "لإغلاق حسابك أو لطلب أي مما سبق، راسلنا على hello@lagta.invalid مع رقم الهاتف المسجل في حسابك. نتأكد أولا من أنك صاحبه. وهذا مجاني.",
+            "وإن لم يرضك جوابنا، يمكنك أن تشتكي إلى وحدة حماية البيانات الشخصية في وزارة الاقتصاد الرقمي والريادة."
+          ]
+        },
+        {
+          "id": "protect",
+          "title": "كيف نحميها",
+          "body": [
+            [
+              "كل ما ينتقل بين هاتفك وخوادمنا مشفر.",
+              "كلمات السر ورموز الدخول وعلامة هاتفك محفوظة بشكل لا يمكن استرجاعه.",
+              "يدخل فريقنا بخطوتين، ولا يستطيع كل موظف إلا ما يحتاجه عمله."
+            ],
+            "إن انكشفت بياناتك يوما بشكل قد يضرك ضررا كبيرا، نخبرك خلال 24 ساعة من اكتشافنا ذلك، ونخبر وحدة حماية البيانات الشخصية خلال 72 ساعة."
+          ]
+        },
+        {
+          "id": "age",
+          "title": "من هم دون 18",
+          "body": [
+            "لقطة لمن أتم 18 سنة. وإن عرفنا أن حسابا يعود لشخص أصغر، نغلقه ونحذف بياناته."
+          ]
+        },
+        {
+          "id": "site",
+          "title": "موقعنا",
+          "body": [
+            "لا توجد في الموقع حسابات ولا ملفات تعريف ارتباط (cookies)، ولا يتتبعك. خط الكتابة يأتي من Google، وهي ترى عنوان شبكتك (IP) عند فتح الصفحة."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "عندما تتغير هذه الصفحة",
+          "body": [
+            "نغير التاريخ في أعلاها. هذه الصفحة بالعربية والإنجليزية، وإن اختلفتا فالعربية هي المعتمدة."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "شروط الاستخدام",
+      "lede": "قواعد البيع والشراء على لقطة. بفتح حساب توافق عليها.",
+      "sections": [
+        {
+          "id": "role",
+          "title": "ما هي لقطة",
+          "body": [
+            "لقطة (Lagta) سوق للأردن. يبيع عليها أشخاص ومتاجر، ويشتري الناس منهم. البيع يكون بين المشتري والبائع. نحن لسنا البائع، ولا نرى الغرض قبلك.",
+            "دورنا أن نوثق هويات الناس، وننقل المحادثة، ونحفظ مبلغ البيع المدفوع في التطبيق، ونقرر عندما يختلف الطرفان عليه."
+          ]
+        },
+        {
+          "id": "account",
+          "title": "حسابك",
+          "body": [
+            [
+              "يجب أن تكون قد أتممت 18 سنة، وأن تكون في الأردن عند التسجيل، ومعك رقم هاتف أردني.",
+              "قبل أن تشتري أو تبيع، تظهر هوية أردنية أو جواز سفر وتلتقط سيلفي مباشرة. ويجب أن تكون الهوية هويتك.",
+              "لكل شخص حساب بائع واحد، بصفته فردا أو شركة.",
+              "احتفظ برموزك لنفسك. لا يطلبها فريقنا أبدا. ما يحدث من حسابك مسؤوليتك، فأخبرنا فورا إن دخله غيرك."
+            ]
+          ]
+        },
+        {
+          "id": "selling",
+          "title": "البيع",
+          "body": [
+            [
+              "بع فقط ما يحق لك بيعه، وصفه بصدق مع عيوبه.",
+              "استخدم صورا التقطتها أنت للغرض نفسه. الصور المصنوعة أو المعدلة بالذكاء الاصطناعي مرفوضة.",
+              "يبقى الإعلان المنشور حتى بيع الغرض. ويمكنك تعديله. ولإزالته لسبب آخر اطلب ذلك منا.",
+              "بينما يشتري أحدهم غرضا، لا يتغير سعره ولا صوره ولا وصفه."
+            ]
+          ]
+        },
+        {
+          "id": "stores",
+          "title": "المتاجر",
+          "body": [
+            "من يبيع بصفته فردا لا يدفع شيئا لنشر إعلاناته. والمتجر يدفع اشتراكا شهريا. وقبل أن يعطي المتجر بطاقته نعرض له الفترة المجانية والمبلغ الشهري ويوم أول دفعة.",
+            "يستطيع المتجر إيقاف اشتراكه في أي وقت، ويبقى مفتوحا حتى نهاية ما دفعه. وإن فشلت دفعة نحاول مجددا لمدة سبعة أيام، ثم نخفي أغراض المتجر حتى يتم الدفع. ولا يحذف شيء.",
+            "المتجر مسؤول عن رخصه وضرائبه وفواتيره."
+          ]
+        },
+        {
+          "id": "banned",
+          "title": "ما لا يمكنك بيعه",
+          "body": [
+            [
+              "الأسلحة والذخيرة والمتفجرات.",
+              "المخدرات والأدوية والأجهزة الطبية.",
+              "الكحول والتبغ والسجائر الإلكترونية.",
+              "الحيوانات.",
+              "المسروقات والبضائع المقلدة والنسخ من أعمال الآخرين.",
+              "الحسابات والهويات وبيانات الآخرين، والنقود والعملات الرقمية.",
+              "أي شيء آخر لا يسمح به القانون في الأردن."
+            ],
+            "نزيل هذه الإعلانات، وقد نغلق الحساب."
+          ]
+        },
+        {
+          "id": "paying",
+          "title": "الدفع ورسومنا",
+          "body": [
+            [
+              "تدفع في التطبيق بالبطاقة أو كليك أو محفظتك، بالدينار الأردني.",
+              "يدفع المشتري رسوم خدمتنا: 3% من سعر الغرض بعد الخصم، بحد أدنى 0.250 دينار وحد أقصى 15 دينارا. والتوصيل، إن وجد، بند منفصل. ترى المجموع قبل أن تدفع.",
+              "الطلب غير المدفوع ينتظر 30 دقيقة ثم يلغى.",
+              "إن لم نستطع تأكيد تحويل كليك خلال 24 ساعة يلغى الطلب، ويعاد ما وصل كاملا."
+            ]
+          ]
+        },
+        {
+          "id": "release",
+          "title": "متى يستلم البائع المال",
+          "body": [
+            "نحفظ مبلغ البيع المدفوع في التطبيق. ويصبح للبائع عندما يؤكد المشتري استلام الغرض، أو بعد 48 ساعة من التسليم إن لم يبلغ المشتري عن مشكلة.",
+            "افحص الغرض قبل أن تؤكد. فبعد التأكيد يذهب المال إلى البائع."
+          ]
+        },
+        {
+          "id": "refunds",
+          "title": "الإلغاء واسترداد المال",
+          "body": [
+            [
+              "قبل الدفع يمكنك إلغاء الطلب بنفسك.",
+              "خلال 24 ساعة من الدفع يستطيع البائع التراجع عن البيع بمراسلتنا، ويعود لك المبلغ كله.",
+              "إن لم يكن الغرض مطابقا للوصف، لا تؤكد استلامه. راسلنا برمز الطلب خلال 48 ساعة من التسليم. نقرأ كلام الطرفين ونقرر لمن يذهب المال.",
+              "يشمل الاسترداد الكامل رسوم خدمتنا. ويعود مبلغ البطاقة إلى البطاقة نفسها، ويحدد البنك عدد الأيام."
+            ],
+            "لا شيء هنا يلغي حقا يعطيك إياه قانون حماية المستهلك الأردني."
+          ]
+        },
+        {
+          "id": "outside",
+          "title": "البيع المدفوع خارج التطبيق",
+          "body": [
+            "إن تعرفت على شخص في لقطة ودفعت نقدا أو بأي طريقة خارج التطبيق، فلا نستطيع حماية هذا المبلغ أو إعادته.",
+            "ومع ذلك تستحق رسومنا على هذا البيع، وهي نفسها 3%، من 0.250 إلى 15 دينارا. يدفعها المشتري أو البائع خلال 72 ساعة. وبعدها يتوقف النشر والشراء والمحادثات الجديدة والسحب للطرفين حتى يتم الدفع. ومن قال إنه لم يشتر الغرض لا يتوقف حسابه بسببه."
+          ]
+        },
+        {
+          "id": "wallet",
+          "title": "محفظتك",
+          "body": [
+            [
+              "المحفظة تحمل رصيدك في التطبيق. وهي ليست حسابا بنكيا ولا فوائد عليها.",
+              "يمكنك السحب إلى كليك من 5 دنانير. الرسوم 1 دينار حتى 100 دينار، وتزيد 0.250 دينار عن كل 100 إضافية، ولا تتجاوز 2 دينار.",
+              "إن رأيت حركة لم تقم بها، جمد المحفظة وبلغ عنها من صفحة المحفظة."
+            ]
+          ]
+        },
+        {
+          "id": "behaviour",
+          "title": "المحادثات والسلوك",
+          "body": [
+            [
+              "أبق الصفقة في التطبيق. أرقام الهواتف والبريد والروابط وحسابات التواصل لا تصل في المحادثات. وبعد ثلاثة تنبيهات، المرة التالية تغلق الحساب.",
+              "لا شتائم ولا تهديد ولا مضايقة ولا ضغط.",
+              "لا حسابات وهمية ولا طلبات وهمية ولا شراء من نفسك لرفع التقييم.",
+              "بلغ عن كل من يخالف هذه القواعد. ولا نخبره من بلغ عنه."
+            ]
+          ]
+        },
+        {
+          "id": "reviews",
+          "title": "التقييمات",
+          "body": [
+            "لا يقيم البيع إلا مشتر أتمه، ومرة واحدة فقط. اكتب ما حدث فعلا. ولا يجوز لأحد أن يعرض مالا أو يهدد من أجل تقييم. نحذف التقييم الذي يخالف هذه الشروط، لا التقييم السلبي."
+          ]
+        },
+        {
+          "id": "posts",
+          "title": "صورك وكلامك",
+          "body": [
+            "تبقى ملكك. وبنشرها تسمح لنا بعرضها في التطبيق وتغيير حجم الصور وترجمة الكلام، ما دامت على لقطة.",
+            "تترجم الإعلانات تلقائيا، وقد تخطئ الترجمة. كلام البائع نفسه على بعد لمسة، وهو المعتمد."
+          ]
+        },
+        {
+          "id": "closing",
+          "title": "إيقاف الحسابات وإغلاقها",
+          "body": [
+            "يحق لنا أن نوقف أو نغلق حسابا يخالف هذه الشروط أو يعرض غيره للخطر أو يستخدم هوية شخص آخر. والحظر يشمل الرقم والهواتف التي استخدمت معه. وإن رأيت أننا أخطأنا، راسلنا وسيراجع الأمر شخص من فريقنا.",
+            "ويمكنك إغلاق حسابك في أي وقت بمراسلتنا. والمال الذي لك يبقى لك: نرسله بعد تسوية الطلبات والنزاعات والرسوم المفتوحة."
+          ]
+        },
+        {
+          "id": "responsibility",
+          "title": "من المسؤول عن ماذا",
+          "body": [
+            "البائع مسؤول عن الغرض وعما يقوله عنه. والمشتري مسؤول عن فحصه قبل التأكيد. ونحن مسؤولون عن دورنا وعن أخطائنا.",
+            "نعمل على أن يبقى التطبيق شغالا وأن نبعد غير الأمناء عنه، لكننا لا نستطيع أن نعد بأنه لن يتوقف أبدا أو بأن كل من فيه أمين. ولا شيء هنا يحد من مسؤولية لا يسمح القانون بالحد منها."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "عندما تتغير هذه الشروط",
+          "body": [
+            "نغير التاريخ في أعلاها. ويبقى كل طلب على الشروط التي تم عليها. هذه الصفحة بالعربية والإنجليزية، وإن اختلفتا فالعربية هي المعتمدة."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "القانون والتواصل",
+          "body": [
+            "يطبق قانون المملكة الأردنية الهاشمية، وتفصل محاكمها فيما لا نستطيع حله معا. راسلنا أولا على hello@lagta.invalid، فمعظم الأمور تحل هناك."
+          ]
+        }
+      ]
+    }
+  }
+}

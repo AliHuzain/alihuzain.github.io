@@ -364,6 +364,85 @@ html.fx .cdot { opacity: 1; }
   .panel { position: relative; top: 0; grid-template-columns: minmax(0, 1fr); min-height: 0; margin-bottom: 20px; }
 }
 
+/* a project running for real inside its panel */
+.p-live { grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: clamp(28px, 3vw, 48px); }
+.p-live .outcomes li { grid-template-columns: 84px minmax(0, 1fr); padding: 11px 0; }
+.p-live .outcomes .m { white-space: nowrap; }
+.p-live .viz { padding: 14px; gap: 12px; }
+.viz-top .btns { display: flex; gap: 8px; }
+.mini.line { background: transparent; color: var(--ink); }
+.mini.line:hover { background: var(--ink); color: var(--bg); }
+.win {
+  position: relative; overflow: hidden; border-radius: 12px; isolation: isolate; background: #e3e9e6;
+  height: clamp(420px, calc(100svh - var(--hdr) - 298px), 640px); touch-action: pan-y;
+}
+html[data-theme="night"] .win { background: #0e1613; }
+.win .post, .win iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; }
+.win .post { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: opacity .5s; }
+.win iframe { opacity: 0; transition: opacity .5s, transform .95s cubic-bezier(.3, 0, .1, 1); }
+.win.on iframe { opacity: 1; }
+.win.on .post { opacity: 0; }
+.win .cover { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.win .cover:focus-visible { outline: 3px solid var(--ink); outline-offset: -5px; border-radius: 12px; }
+.win.yours .cover { display: none; }
+html.fx .win .cover { cursor: pointer !important; }
+html.fx .win iframe { cursor: auto !important; }
+.steps { display: flex; gap: 4px; }
+.steps i { position: relative; flex: 1; height: 4px; border-radius: 9px; overflow: hidden; background: var(--line); }
+.steps i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.steps i.on::after { transform: none; }
+.say { margin: 0; min-height: 1.25em; font: 700 clamp(18px, 1.5vw, 22px)/1.25 var(--f); }
+.say span { display: block; }
+.say span.in { animation: say .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes say { from { opacity: 0; transform: translateY(12px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -20% 0); } }
+@media (max-width: 1360px) { .say { min-height: 2.5em; text-wrap: balance; } }
+/* two phones: they need height, so the window takes all it can get, on the page's own colour */
+#lagta .win { height: clamp(520px, calc(100svh - var(--hdr) - 312px), 760px); background: var(--y); }
+html[data-theme="night"] #lagta .win { background: color-mix(in srgb, var(--k) 78%, #fff); }
+#lagta .win iframe { color-scheme: light; }   /* or a dark page would paint it white behind the phones */
+#lagta .win .post { object-fit: contain; object-position: 50% 50%; }
+.chaps { display: grid; grid-template-columns: 4fr 3fr 5fr; gap: 10px; }
+.chaps button {
+  display: grid; gap: 9px; padding: 10px 0 8px; border: 0; background: none; color: var(--muted); text-align: left;
+  font: 600 15px/1.2 var(--f); cursor: pointer; touch-action: manipulation; transition: color .2s;
+}
+.chaps button.now { color: var(--ink); font-weight: 700; }
+.whose { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 99px; background: var(--line); }
+.whose button {
+  position: relative; height: 40px; border: 0; border-radius: 99px; background: none; color: var(--ink); font: 700 15px/1 var(--f);
+  cursor: pointer; touch-action: manipulation; transition: background-color .2s, color .2s;
+}
+.whose button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.whose button.news::after { content: ""; position: absolute; top: 9px; right: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--orange); }
+.chaps button:active, .whose button:active, .mini:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .chaps button:hover { color: var(--ink); } .chaps button:hover .steps i { background: color-mix(in srgb, var(--ink) 45%, transparent); } }
+@media (min-width: 1181px) and (max-height: 859px) { #lagta { position: relative; top: 0; } }   /* taller than the window: it scrolls by instead of sticking */
+@media (max-width: 1180px) {   /* on a small screen the window comes right after the words, and the numbers after it */
+  .p-live { position: relative; top: 0; grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
+  .p-live > div { display: contents; }
+  .p-live > div > *, .p-live .viz { position: relative; z-index: 1; min-width: 0; }
+  .p-live h3 { justify-self: start; }
+  .p-live .viz { order: 1; margin: 24px calc(clamp(22px, 3.4vw, 52px) * -1 + 4px) 0; padding: 8px; border-radius: 16px; }
+  .p-live .outcomes, .p-live .stack { order: 2; }
+  .p-live .viz-top { flex-wrap: nowrap; }
+  .p-live .viz-top { white-space: nowrap; }
+  .p-live .viz-top .mini { padding: 0 clamp(10px, 3.6vw, 16px); }
+  .p-live .viz-top, .p-live .say, .p-live .viz-note { padding-inline: 10px; }
+  .p-live .viz-note { padding-bottom: 6px; }
+  .p-live .p-meta { gap: 6px 12px; font-size: 14.5px; }
+  .win { height: min(86svh, 600px); }
+  #lagta .win { height: min(84svh, 680px); }
+  .chaps { grid-template-columns: 1fr 1fr 1fr; }
+  .chaps button { font-size: clamp(13px, 3.8vw, 15px); white-space: nowrap; }
+  .p-live .chaps, .p-live .whose { margin-inline: 10px; }
+}
+
+/* the bars leave while you read down */
+header.site, .hud { transition: transform .4s cubic-bezier(.3, .7, .15, 1); }
+html.down header.site { transform: translate3d(0, -110%, 0); }
+html.down .hud { transform: translate3d(0, 110%, 0); }
+@media (max-width: 900px) and (max-height: 760px) { .hud { display: none; } }   /* a short phone screen needs that line for the words */
+
 /* order flow */
 .trk { stroke: var(--line); stroke-width: 2.5; }
 .trk-on { stroke: var(--accent); stroke-width: 2.5; }
@@ -465,6 +544,9 @@ html.fx .cdot { opacity: 1; }
 .xrow li { position: relative; padding-left: 22px; }
 .xrow li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
 .xrow strong { font-weight: 700; }
+.xrow .areas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.xrow .areas li { padding: 7px 12px; border: 2px solid currentColor; border-radius: 99px; font: 600 14px/1 var(--f); }
+.xrow .areas li::before { content: none; }
 @media (max-width: 720px) { .xrow { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- toolkit ---------- */
@@ -638,7 +720,7 @@ html.fx .cdot { opacity: 1; }
   </div>
 
   <section class="about" id="about" aria-label="About">
-    <p class="stmt" id="stmt">I'm Ali, a software developer at Arkan Technology. I build backend services, REST APIs and the web interfaces on top of them, wire AI and automation into client products, and spent two years making sure the data that trains large language models is actually right.</p>
+    <p class="stmt" id="stmt">I'm Ali, a software developer at Arkan Technology. I build ERP software, web and mobile apps and the APIs behind them, wire AI and automation into client products, and spent two years making sure the data that trains large language models is actually right.</p>
     <div class="stats">
       <div class="stat"><b><span class="sr">2+</span><span class="fig" aria-hidden="true"><span class="cnt" data-to="2">2</span><i class="suf">+</i></span></b><span class="lbl">years across AI data, full-stack builds and support</span></div>
       <div class="stat"><b><span class="sr">1,000+</span><span class="fig" aria-hidden="true"><span class="cnt" data-to="1000">1,000</span><i class="suf">+</i></span></b><span class="lbl">customers on the e-commerce platform I built</span></div>
@@ -651,10 +733,61 @@ html.fx .cdot { opacity: 1; }
   <section class="sec" id="work" aria-labelledby="workH">
     <div class="sec-h">
       <h2 class="big" id="workH">Work<span class="scr" aria-hidden="true">for real people</span></h2>
-      <p class="sec-note">Two systems that customers and support teams depend on, with their moving parts running live.</p>
+      <p class="sec-note">Four systems with their moving parts running live. Press them, they answer.</p>
     </div>
 
     <div class="panels">
+      <article class="panel p-dark p-live" id="lagta">
+        <div>
+          <p class="p-meta"><span>Personal project</span><span class="live"><i></i>Running on this page</span></p>
+          <h3 data-card="lagta">Lagta</h3>
+          <p class="p-desc">A marketplace for Jordan, in Arabic and English, where two strangers can trade safely. They agree on a price in the chat, share the way to the meeting on a live 3D map, and pay only once they stand together.</p>
+          <ul class="outcomes">
+            <li><span class="m">100 m</span><span>between the two phones at most, or the payment stays closed</span></li>
+            <li><span class="m">3D</span><span>map of Amman the app draws itself. My own server finds the way</span></li>
+            <li><span class="m">75</span><span>tables where the database keeps each person's data apart</span></li>
+          </ul>
+          <ul class="stack" aria-label="Stack">
+            <li>Flutter</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Live events</li><li>Claude Code</li>
+          </ul>
+        </div>
+        <figure class="viz" data-live="demo/lagta/" data-name="Lagta" data-wide="600,1600,1" data-yours="Both phones are yours. Ask on one, answer on the other.">
+          <div class="viz-top"><span>Live demo</span><span class="btns"><button class="mini line" type="button" data-pause hidden>Pause</button><button class="mini" type="button" data-take hidden>Take over</button></span></div>
+          <div class="win"><picture class="pic"><source media="(max-width: 700px)" srcset="demo/lagta/poster-phone.webp"><img class="post" src="demo/lagta/poster.webp" alt="Lagta on two phones. The buyer watches the seller's car come through a 3D map of Amman, with the way, the traffic and the minutes left." loading="lazy" decoding="async"></picture></div>
+          <div class="chaps" role="group" aria-label="Parts of the demo">
+            <button type="button" data-jump="0"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></span>The chat</button>
+            <button type="button" data-jump="4"><span class="steps" aria-hidden="true"><i></i><i></i></span>The 3D way</button>
+            <button type="button" data-jump="6"><span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>The payment</button>
+          </div>
+          <div class="whose" role="group" aria-label="Which phone you hold" hidden><button type="button" data-who="sara" aria-pressed="true">Sara buys</button><button type="button" data-who="rami" aria-pressed="false">Rami sells</button></div>
+          <p class="say"><span>Two phones, one sale. Sara buys, Rami sells.</span></p>
+          <figcaption class="viz-note">The real app, running twice. People, prices and traffic are invented, and the drive is sped up. Not launched yet.</figcaption>
+        </figure>
+      </article>
+
+      <article class="panel p-lite p-live" id="ali-os">
+        <div>
+          <p class="p-meta"><span>Personal project</span><span class="live"><i></i>Running on this page</span></p>
+          <h3 data-card="os">Ali OS</h3>
+          <p class="p-desc">A web studio run by nine AI agents, and the dashboard I built to manage them. One finds a client, one writes to them, others design, build, test and publish the website. I approve every message before it leaves.</p>
+          <ul class="outcomes">
+            <li><span class="m">9</span><span>agents, each with one job and a check to pass before the next one starts</span></li>
+            <li><span class="m">9/10</span><span>is the score a design needs to go online. Anything lower goes back</span></li>
+            <li><span class="m">2</span><span>AI engines. When Claude Code hits its limit, OpenCode carries on</span></li>
+          </ul>
+          <ul class="stack" aria-label="Stack">
+            <li>JavaScript</li><li>Python</li><li>WebGL</li><li>Node.js API</li><li>Redis</li><li>Claude Code</li>
+          </ul>
+        </div>
+        <figure class="viz" data-live="demo/ali-os/" data-name="Ali OS" data-steps="11" data-wide="980,1240,1.16" data-yours="You are Ali now. Press anything.">
+          <div class="viz-top"><span>Live demo</span><span class="btns"><button class="mini line" type="button" data-pause hidden>Pause</button><button class="mini" type="button" data-take hidden>Take over</button></span></div>
+          <div class="win"><picture class="pic"><source media="(max-width: 700px)" srcset="demo/ali-os/poster-phone.webp"><img class="post" src="demo/ali-os/poster.webp" alt="The Ali OS dashboard: nine agents at their desks in a small 3D studio, a message waiting for approval, and the route every client takes." loading="lazy" decoding="async"></picture></div>
+          <div class="steps" aria-hidden="true"></div>
+          <p class="say"><span>Nine agents run a small web studio. Each one has a single job.</span></p>
+          <figcaption class="viz-note">The real dashboard, with invented clients. Here a script plays the team instead of Claude Code and OpenCode.</figcaption>
+        </figure>
+      </article>
+
       <article class="panel p-dark">
         <div>
           <p class="p-meta"><span>Full-stack developer, Feb 2024 to Jun 2025</span><span class="live"><i></i>Live</span></p>
@@ -761,9 +894,12 @@ html.fx .cdot { opacity: 1; }
         <div>
           <h3>Jr. Software Developer</h3><p class="org">Arkan Technology</p>
           <ul>
-            <li>Build and maintain full-stack features for client projects and internal systems, developing backend services and <strong>REST APIs in Python and Node.js</strong> on SQL databases, along with the web interfaces that use them.</li>
+            <li>Work across the back end and front end of <strong>ERP</strong> software, client projects and internal systems: backend services and <strong>REST APIs in Python and Node.js</strong> on SQL databases, and the web interfaces that use them.</li>
+            <li>Build the <strong>ERP analytics dashboard</strong>, the screens that turn the system's records into charts and numbers.</li>
+            <li>Develop <strong>mobile applications</strong> alongside the web products.</li>
             <li>Integrate <strong>AI and workflow automation</strong> into company products and client solutions, keeping releases stable through testing, debugging and fixing issues across the stack.</li>
           </ul>
+          <ul class="areas" aria-label="What I work on"><li>ERP</li><li>Analytics dashboard</li><li>Back end</li><li>Front end</li><li>Web</li><li>Mobile apps</li><li>AI automation</li></ul>
         </div>
       </article>
       <article class="xrow" data-card="llm">
@@ -928,7 +1064,7 @@ html.fx .cdot { opacity: 1; }
   }
   function goTo(sel) {
     const el = sel ? document.querySelector(sel) : null;
-    if (lenis) { lenis.scrollTo(el || 0, { offset: el ? -8 : 0, duration: 1.6 }); return; }
+    if (lenis) { lenis.scrollTo(el || 0, { offset: el ? (el.matches('.panel') ? -72 : -8) : 0, duration: 1.6 }); return; }
     if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   }
@@ -971,14 +1107,14 @@ html.fx .cdot { opacity: 1; }
   const P = { x: innerWidth / 2, y: innerHeight / 2, inside: false, touching: false, el: null };
   addEventListener('pointermove', (e) => {
     P.x = e.clientX; P.y = e.clientY; P.el = e.target;
-    if (e.pointerType === 'mouse' || e.pointerType === 'pen') P.inside = true;
+    if (e.pointerType === 'mouse' || e.pointerType === 'pen') { P.win = !!(e.target.closest && e.target.closest('.win')); P.inside = !P.win; }   // a live window has its own pointer
   }, { passive: true });
   addEventListener('touchstart', (e) => { const t = e.touches[0]; P.x = t.clientX; P.y = t.clientY; P.touching = true; P.el = e.target; }, { passive: true });
   addEventListener('touchmove', (e) => { const t = e.touches[0]; P.x = t.clientX; P.y = t.clientY; }, { passive: true });
   addEventListener('touchend', () => { P.touching = false; }, { passive: true });
   addEventListener('touchcancel', () => { P.touching = false; }, { passive: true });
-  root.addEventListener('mouseleave', () => { P.inside = false; });
-  addEventListener('blur', () => { P.inside = false; });
+  root.addEventListener('mouseleave', () => { P.inside = P.win = false; });
+  addEventListener('blur', () => { P.inside = P.win = false; });
 
   const hero = $('#hero');
   let heroRect = hero.getBoundingClientRect();
@@ -995,7 +1131,10 @@ html.fx .cdot { opacity: 1; }
   }
   readers.push((t) => {
     // Wheel scrolling moves content under a still mouse; re-read what the cursor is over.
-    if (P.inside && Math.abs(SY - elY) > 24) { elY = SY; P.el = document.elementFromPoint(P.x, P.y) || P.el; }
+    if ((P.inside || P.win) && Math.abs(SY - elY) > 24) {   // the page moved under a still pointer
+      elY = SY; P.el = document.elementFromPoint(P.x, P.y) || P.el;
+      if (fine) { P.win = !!(P.el && P.el.closest && P.el.closest('.win')); P.inside = !P.win; }
+    }
     heroRect = hero.getBoundingClientRect();
     T.heroVis = heroRect.bottom > 90;
     T.auto = !P.inside && !P.touching;
@@ -1043,7 +1182,9 @@ html.fx .cdot { opacity: 1; }
     test:  { bg: '#36C2FF', fg: '#000000', label: 'Tested', sub: 'PyTest, Selenium, Newman', draw: 'test' },
     hook:  { bg: '#FF9F1A', fg: '#000000', label: 'Webhooks', sub: 'real-time events', draw: 'hook' },
     sql:   { bg: '#F6F3EA', fg: '#2E3CFF', label: 'SQL', sub: 'schemas that hold up', draw: 'sql' },
-    arkan: { bg: '#000000', fg: '#FFE23F', label: 'Arkan', sub: 'Jr. Software Developer', draw: 'stack' },
+    arkan: { bg: '#000000', fg: '#FFE23F', label: 'Arkan', sub: 'ERP, web and mobile', draw: 'stack' },
+    lagta: { bg: '#FF5A1F', fg: '#000000', label: 'Lagta', sub: 'two phones, one sale', draw: 'sale' },
+    os:    { bg: '#16C47F', fg: '#000000', label: 'Ali OS', sub: 'nine agents, one studio', draw: 'team' },
     edu:   { bg: '#2E3CFF', fg: '#F6F3EA', label: 'B.Sc.', sub: 'Software Engineering', draw: 'edu' },
   };
   const HERO_KEYS = ['api', 'flow', 'llm', 'crm', 'rbac', 'store', 'sla', 'test', 'hook', 'sql'];
@@ -1142,6 +1283,21 @@ html.fx .cdot { opacity: 1; }
       }
       x.fillStyle = d.fg;
     },
+    sale(x, d) {   // two phones and the way between them
+      x.lineWidth = 6; x.lineCap = x.lineJoin = 'round';
+      for (const [X, Y] of [[62, 104], [226, 150]]) { rr(x, X, Y, 112, 196, 24); x.stroke(); rr(x, X + 38, Y + 14, 36, 9, 4.5); x.fill(); }
+      x.setLineDash([2, 15]); x.lineWidth = 8; x.beginPath(); x.moveTo(118, 268); x.bezierCurveTo(118, 196, 282, 330, 282, 236); x.stroke(); x.setLineDash([]);
+      x.beginPath(); x.arc(118, 270, 13, 0, 7); x.fill();
+      x.beginPath(); x.arc(282, 206, 21, 0, 7); x.fill(); x.beginPath(); x.moveTo(264, 217); x.lineTo(282, 246); x.lineTo(300, 217); x.fill();
+      x.fillStyle = d.bg; x.beginPath(); x.arc(282, 206, 8, 0, 7); x.fill(); x.fillStyle = d.fg; x.lineCap = 'butt';
+    },
+    team(x, d) {   // nine people at their desks, and the one who is working
+      for (let i = 0; i < 9; i++) {
+        const X = 110 + (i % 3) * 90, Y = 118 + ((i / 3) | 0) * 82, on = i === 4;
+        x.lineWidth = 5; rr(x, X - 31, Y + 8, 62, 32, 16); on ? x.fill() : x.stroke();
+        x.beginPath(); x.arc(X, Y - 12, 14, 0, 7); on ? x.fill() : x.stroke();
+      }
+    },
     edu(x) {
       x.beginPath(); x.moveTo(200, 98); x.lineTo(348, 165); x.lineTo(200, 232); x.lineTo(52, 165); x.closePath(); x.fill();
       x.beginPath(); x.moveTo(118, 200); x.lineTo(118, 272); x.quadraticCurveTo(200, 324, 282, 272); x.lineTo(282, 200); x.lineTo(200, 238); x.closePath(); x.fill();
@@ -1228,7 +1384,7 @@ void main(){
     // Resolution ladder. The governor walks it; phones and low-end machines start lower.
     const LEVELS = [1.5, 1.25, 1, 0.85, 0.7];
     const q0 = lowEnd ? 2 : coarse ? 1 : 0;
-    let q = q0, dpr = 0, allocW = 0, allocH = 0, lastLower = -1e9, lastN = -1;
+    let q = q0, dpr = 0, allocW = 0, allocH = 0, lastLower = -1e9, lastN = -1, shown = true;
     function size(force) {
       const want = Math.min(LEVELS[q], window.devicePixelRatio || 1);
       // Touch: allocate extra height once so the address bar sliding never reallocates the canvas.
@@ -1252,7 +1408,6 @@ void main(){
     let capP = 0, lastCap = null;
     const lava = [
       { fx: 0.97, fy: 0.24, r: 0.12, ax: 0.015, ay: 0.06, sp: 0.00036, ph: 0 },
-      { fx: 0.02, fy: 0.8, r: 0.085, ax: 0.02, ay: 0.05, sp: 0.00049, ph: 2.1 },
     ];
     const data = new Float32Array(MAX * 4), packed = new Float32Array(MAX * 4), par = new Int16Array(MAX);
     const cap = () => MAX - 1 - lava.length;
@@ -1380,7 +1535,9 @@ void main(){
         if (vy < -120 || vy > H + 120) continue;
         const o = n * 4; data[o] = p.x; data[o + 1] = vy; data[o + 2] = p.r; data[o + 3] = p.k; n++;
       }
-      if (n === 0 && lastN === 0) return;
+      const wet = n > 0 || lastN !== 0;   // a dry canvas leaves the screen: nothing to blend while the page scrolls
+      if (wet !== shown) { shown = wet; cv.style.visibility = wet ? '' : 'hidden'; }
+      if (!wet) return;
       render(n, t);
       lastN = n;
     }
@@ -1768,6 +1925,96 @@ void main(){
     });
   })();
 
+  /* ================= the bars at the top and the bottom leave while you read down, and return when you scroll up ================= */
+  (function bars() {
+    let last = SY, turn = SY, hidden = false;
+    const site = $('header.site'), wins = $$('.win'), set = (h) => { if (h !== hidden) { hidden = h; root.classList.toggle('down', h); } };
+    // On a small screen they never lie over a live demo: its own buttons are there.
+    const demo = () => L.vw <= 1180 && wins.some(w => { const r = w.getBoundingClientRect(); return Math.min(r.bottom, L.vh) - Math.max(r.top, 0) > L.vh * 0.5; });
+    writers.push(() => {
+      const y = clamp(SY, 0, L.sh - L.vh);   // the bounce at either end does not count
+      if (y === last) return;
+      if ((y > last) !== (last > turn)) turn = last;   // the scroll turned round here
+      last = y;
+      if (y < 60) set(false); else if (y - turn > 12) set(true); else if (turn - y > 28 && !demo()) set(false);
+    });
+    site.addEventListener('focusin', () => { if ($(':focus-visible', site)) set(false); });
+  })();
+
+  /* ================= live projects: the real thing, running inside its panel ================= */
+  // It plays by itself while it is on screen. One press on it and it belongs to the visitor.
+  $$('.viz[data-live]').forEach((viz) => {
+    const win = $('.win', viz), line = $('.say', viz), chaps = $$('[data-jump]', viz), whose = $('.whose', viz), bTake = $('[data-take]', viz), bPause = $('[data-pause]', viz);
+    const [vMin, vMax, vK] = viz.dataset.wide.split(',').map(Number), name = viz.dataset.name, next = viz.closest('.panel').nextElementSibling;
+    let fr = null, cover = null, W = 0, H = 0, V = 1, base = 1, cam = null, ready = false, seen = false, held = reduce, yours = false, state = '', away = 0;
+    if (viz.dataset.steps) $('.steps', viz).innerHTML = '<i></i>'.repeat(+viz.dataset.steps);
+    const bars = $$('.steps i', viz), first = line.textContent; let calm = 0;
+    const mark = (n) => { bars.forEach((b, i) => b.classList.toggle('on', i <= n)); chaps.forEach((b, i) => b.classList.toggle('now', n >= +b.dataset.jump && !(chaps[i + 1] && n >= +chaps[i + 1].dataset.jump))); };
+    const hold = (who) => $$('[data-who]', viz).forEach(b => { const on = b.dataset.who === who; b.setAttribute('aria-pressed', on); if (on) b.classList.remove('news'); });
+    const send = (m) => { if (fr && ready) fr.contentWindow.postMessage({ liveDo: m }, '*'); };
+    const night = () => (root.dataset.theme === 'night' ? 'night' : 'day');
+    function tell(words) { const s = document.createElement('span'); s.textContent = words; if (!reduce) s.className = 'in'; line.replaceChildren(s); }
+    function aim() {   // the camera: the whole window, or closer on what matters
+      if (!fr) return;
+      let k = 1, x = 0, y = 0;
+      if (cam && !yours) {
+        const [l, t, w, h] = cam.map(n => n * base);
+        k = clamp(Math.min(W * 0.66 / w, H * 0.84 / h), 1, 1.3);
+        x = clamp(W / 2 - (l + w / 2) * k, W - W * k, 0); y = clamp(H / 2 - (t + h / 2) * k, H - H * k, 0);
+      }
+      fr.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${(base * k).toFixed(4)})`;
+    }
+    function size() {
+      if (!fr || !win.clientWidth) return;
+      W = win.clientWidth; H = win.clientHeight; V = W < 600 ? Math.max(372, W) : clamp(W * vK, vMin, vMax); base = W / V;
+      fr.style.width = V + 'px'; fr.style.height = Math.ceil(H / base) + 'px'; aim();
+    }
+    function run() {
+      const covered = next && L.vw > 900 && next.getBoundingClientRect().top < win.getBoundingClientRect().top + 80;
+      const want = ready && seen && !covered && !document.hidden && (!held || yours) ? 'play' : 'pause';
+      if (want !== state && ready) { state = want; send({ do: want }); }
+    }
+    function set(mine) {   // whose turn it is
+      yours = mine; win.classList.toggle('yours', yours); clearTimeout(calm);
+      if (whose) { const one = yours && W < 600; whose.hidden = !one; $('.chaps', viz).hidden = one; $$('.news', whose).forEach(b => b.classList.remove('news')); }   // a narrow window holds one phone at a time
+      bTake.textContent = yours ? 'Play it for me' : 'Take over'; bPause.hidden = yours; aim();
+    }
+    function take(e) { held = false; bPause.textContent = 'Pause'; const r = fr.getBoundingClientRect(), k = V / r.width; send(e && e.detail ? { do: 'take', x: (e.clientX - r.left) * k, y: (e.clientY - r.top) * k } : { do: 'take' }); }
+    const back = () => { set(false); held = false; bPause.textContent = 'Pause'; };
+    onView(win, () => {
+      fr = document.createElement('iframe'); fr.title = name + ', live demo'; fr.src = viz.dataset.live + '?theme=' + night();
+      cover = document.createElement('button'); cover.type = 'button'; cover.className = 'cover'; cover.setAttribute('aria-label', 'Take over ' + name);
+      cover.addEventListener('click', (e) => { if (ready) { take(e); buzz(14); } });
+      win.append(fr, cover); size();
+    }, '90% 0px 90% 0px');
+    addEventListener('message', (e) => {
+      if (!fr || e.source !== fr.contentWindow || !e.data || !e.data.live) return;
+      const m = e.data.live;
+      if (m.kind === 'ready') { ready = true; win.classList.add('on'); bTake.hidden = bPause.hidden = false; if (held) bPause.textContent = 'Play'; run(); }
+      if (m.kind === 'say') { tell(m.words); if (m.step >= 0) mark(m.step); }
+      if (m.kind === 'look') { cam = m.at; aim(); hold(m.who); }
+      if (m.kind === 'yours') { set(true); tell(viz.dataset.yours); }
+      if (m.kind === 'news' && whose && yours) { const b = $('[data-who="' + (m.who === 'sara' ? 'sara' : 'rami') + '"]', whose); if (b.getAttribute('aria-pressed') !== 'true') b.classList.add('news'); }
+      if (m.kind === 'away') { tell(m.to === 'Google Maps' ? 'Here the real app opens Google Maps with the way.' : 'Here the real app opens another page.'); clearTimeout(calm); calm = setTimeout(() => { if (yours) tell(viz.dataset.yours); }, 5000); }
+    });
+    bTake.addEventListener('click', () => { if (yours) { back(); tell(first); mark(0); send({ do: 'auto' }); state = 'play'; } else take(); face(); });
+    const face = () => {   // on a small screen the buttons sit under the window: bring what they changed back into sight
+      const r = win.getBoundingClientRect(); if (L.vw > 1180 || (r.top > -4 && r.bottom < L.vh + 4)) return;
+      scrollTo({ top: scrollY + viz.getBoundingClientRect().top - 6, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    chaps.forEach(b => b.addEventListener('click', () => { if (!ready) return; const n = +b.dataset.jump; back(); mark(n); state = 'play'; send({ do: 'play' }); send({ do: 'step', n }); buzz(10); face(); }));
+    if (whose) whose.addEventListener('click', (e) => { const b = e.target.closest('[data-who]'); if (b) { hold(b.dataset.who); send({ do: 'look', who: b.dataset.who }); buzz(8); face(); } });
+    bPause.addEventListener('click', () => { held = !held; bPause.textContent = held ? 'Play' : 'Pause'; run(); });
+    whileVisible(win, (v) => {
+      seen = v; run(); clearTimeout(away);
+      if (!v && yours) away = setTimeout(() => { if (!seen && yours) { set(false); send({ do: 'auto' }); state = ''; run(); } }, 20000);   // left alone, it goes back to playing
+    });
+    setInterval(() => { if (seen && !document.hidden) run(); }, 500);
+    document.addEventListener('visibilitychange', run);
+    layoutFns.push(size); addEventListener('resize', () => requestAnimationFrame(size));
+    new MutationObserver(() => send({ do: 'theme', name: night() })).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  });
+
   /* ================= experience rows: fill from the side you enter ================= */
   $$('.xrow').forEach(row => {
     const side = (e) => { const r = row.getBoundingClientRect(); row.style.setProperty('--o', e.clientY < r.top + r.height / 2 ? '0%' : '100%'); };
@@ -1950,7 +2197,7 @@ void main(){
     const ease = (p) => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
     function frame(now) {
       raf = 0;
-      let t = now - t0;
+      let t = Math.max(0, now - t0);   // a frame's own time can be a hair before the start
       if (t > END) { t0 = now; t = 0; tier = (tier + 1) % tiers.length; setTier(); stages.forEach(s => s.classList.remove('done', 'on')); }
       const k = Math.min(4, Math.floor(t / STEP)), r = t - k * STEP;
       let x = xs[k];
@@ -2230,6 +2477,7 @@ void main(){
     const esc = (s) => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
     const print = (html, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; out.append(d); out.scrollTop = out.scrollHeight; };
     const go = (id) => { close(); setTimeout(() => goTo('#' + id), 60); };
+    const visit = (id) => { go(id); setTimeout(() => { const v = $('#' + id); if (!$('.win.yours', v)) $('[data-take]', v).click(); }, 2600); };
     const cmds = {
       help: () => print(
 `<span class="c">Available commands</span>
@@ -2240,6 +2488,8 @@ void main(){
   <span class="ac">contact</span>       how to reach me
   <span class="ac">copy</span>          copy my email address
   <span class="ac">linkedin</span>      open my LinkedIn profile
+  <span class="ac">lagta</span>         go to Lagta and hold both phones
+  <span class="ac">os</span>            go to Ali OS and take over
   <span class="ac">ticket</span>        send a ticket through the router demo
   <span class="ac">melt</span>          pour ink over the page
   <span class="ac">theme</span> [name]  switch to butter, paper or night
@@ -2251,14 +2501,18 @@ void main(){
 Jr. Software Developer at Arkan Technology in Amman, Jordan.
 Previously an AI Engineer. 2+ years across LLM training data, full-stack builds and technical support.
 Arabic (native), English (advanced), Spanish (intermediate)`),
-      projects: () => print(`<span class="c">E-commerce platform</span>   <span class="ok">live</span>
+      projects: () => print(`<span class="c">Lagta</span>                 <span class="ok">running on this page</span>
+    A marketplace for Jordan: chat, live 3D way, payment on meeting. Flutter, TypeScript, Node.js, PostgreSQL
+<span class="c">Ali OS</span>                <span class="ok">running on this page</span>
+    Nine AI agents run a web studio, and one dashboard to manage them. JavaScript, Python, WebGL, Redis
+<span class="c">E-commerce platform</span>   <span class="ok">live</span>
     1,000+ customers, custom ticketing and CRM (40% faster responses)
     RBAC for Regular, VIP and Staff, invoicing, purchase and tracking (+30% efficiency)
 <span class="c">Automated support ticketing</span>
     n8n and Activepieces, webhooks, Slack, email and database routing
-<span class="dim">Try </span><span class="ac">ticket</span><span class="dim"> or </span><span class="ac">open work</span>`),
+<span class="dim">Try </span><span class="ac">lagta</span><span class="dim">, </span><span class="ac">os</span><span class="dim">, </span><span class="ac">ticket</span><span class="dim"> or </span><span class="ac">open work</span>`),
       experience: () => print(`<span class="c">Jr. Software Developer</span>, Arkan Technology <span class="dim">Sep 2026 to now</span> <span class="ok">current</span>
-    Full-stack features, APIs and AI automation in Python, Node.js and SQL
+    ERP and its analytics dashboard, web and mobile apps, back end and front end, AI automation
 <span class="c">AI Engineer</span>, MENADevs              <span class="dim">Oct 2024 to Apr 2026</span>
     LLM training data review in Python, Java, Swift and Go
 <span class="c">Technical Support Specialist</span>, TabSense <span class="dim">Jul 2024 to Dec 2024</span>
@@ -2277,6 +2531,8 @@ Arabic (native), English (advanced), Spanish (intermediate)`),
       linkedin: () => { window.open('https://www.linkedin.com/in/alihuzain', '_blank', 'noopener'); print('<span class="ok">Opening LinkedIn in a new tab.</span>'); },
       copy: () => copyEmail(null).then(ok => print(ok ? '<span class="ok">Email copied to your clipboard.</span>' : `<span class="er">Your browser blocked the clipboard. The address is ${EMAIL}</span>`)),
       ticket: () => { const p = router.send(); print(`<span class="ok">Ticket sent with priority</span> <span class="ac">P${p}</span>. Scroll to the router to watch it land.`); },
+      lagta: () => visit('lagta'),
+      os: () => visit('ali-os'),
       melt: () => {
         if (!Ink) { print('<span class="er">Ink is off because your system asks for reduced motion.</span>'); return; }
         close(); setTimeout(() => Ink.pour(), 120);
@@ -2360,7 +2616,7 @@ Welcome. Type <span class="ac">help</span> to see what you can do here.`);
     document.body.append(cv);
     const ctx = cv.getContext('2d');
     const N = 14, SEG = 16, GRAV = 0.22, ITER = 8, M = 6, RINGS = [SEG - 2, SEG - 4, SEG - 7, SEG - 10];
-    let W = 0, H = 0, dpr = 1, phase = 'idle', t0 = 0, owner = null, strands = [], col = '#000', phi = 0;
+    let W = 0, H = 0, dpr = 1, phase = 'idle', shown = true, t0 = 0, owner = null, strands = [], col = '#000', phi = 0;
     let last = null, tug = 0, alpha = 1, dirty = false, lastOut = 0, effort = 0;
     const LEASH = 62;
     function size() {
@@ -2590,6 +2846,7 @@ Welcome. Type <span class="ac">help</span> to see what you can do here.`);
         WEB.x = lerp(P.x, jx, tug) + (Math.sin(t * 0.11) * 0.6 + (Math.random() - 0.5)) * amp;
         WEB.y = lerp(P.y, jy, tug) + (Math.cos(t * 0.13) * 0.6 + (Math.random() - 0.5)) * amp;
       } else { lastOut = 0; effort = 0; }
+      if ((phase !== 'idle') !== shown) { shown = !shown; cv.style.visibility = shown ? '' : 'hidden'; }
       if (phase === 'idle') { if (dirty) { ctx.clearRect(0, 0, W, H); dirty = false; } return; }
       if (phase === 'snap' || phase === 'done') {
         alpha = phase === 'done' ? 1 - clamp((t - t0) / 380, 0, 1) : 1 - clamp((t - t0 - 160) / 420, 0, 1);
