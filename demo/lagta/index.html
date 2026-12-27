@@ -35,7 +35,7 @@ Object.defineProperty(window,'liveHear',{configurable:true,get:function(){return
 // The two heavy files are fetched once, here, and handed to the app as they are, so nothing depends on what the browser
 // keeps. The page around this one hears how far it is, and says when the app may start.
 (function(){
-  var chrome=!!(window.ImageDecoder&&Intl.v8BreakIterator),size={js:5718027,safari:7315452,chrome:5463539},got=0,go,may=new Promise(function(r){go=r});
+  var chrome=!!(window.ImageDecoder&&Intl.v8BreakIterator),size={js:5718506,safari:7315452,chrome:5463539},got=0,go,may=new Promise(function(r){go=r});
   var all=size.js+(chrome?size.chrome:size.safari);
   if(parent===window)go();
   addEventListener('message',function(e){if(e.source===parent&&e.data&&e.data.liveGo)go()});
